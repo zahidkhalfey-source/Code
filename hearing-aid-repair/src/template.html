@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearing Aid Repair Checker</title>
+<style>
+  :root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#5b6875;--line:#dde3e9;--accent:#0b5cad;
+        --ok:#13795b;--okbg:#e5f5ee;--warn:#8a5a00;--warnbg:#fff4d6;--bad:#b3261e;--badbg:#fde8e7;--info:#3b4b5c;--infobg:#eaf0f6}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f151b;--card:#18212a;--ink:#e6edf3;--muted:#9aa8b5;--line:#2b3742;--accent:#6aaef5;
+        --ok:#5fd3a5;--okbg:#123326;--warn:#f2c35b;--warnbg:#3a2d0c;--bad:#ff8a80;--badbg:#3d1614;--info:#c4d2df;--infobg:#1f2c39}}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:20px 20px 8px;max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  h1{font-size:1.35rem;margin:0}
+  main{max-width:860px;margin:0 auto;padding:8px 20px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  label{font-weight:600;font-size:.9rem;display:block;margin-bottom:6px}
+  input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .search{position:relative}
+  #q{font-size:1.15rem;padding:14px 16px}
+  #list{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);
+        border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:360px;overflow:auto;z-index:5}
+  #list li{padding:8px 10px;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+  #list li[aria-selected=true],#list li:hover{background:var(--infobg)}
+  #list small{color:var(--muted);white-space:nowrap}
+  .hint{color:var(--muted);font-size:.88rem;margin-top:6px}
+  .badge{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:700}
+  .ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}
+  .bad{background:var(--badbg);color:var(--bad)}.info{background:var(--infobg);color:var(--info)}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:14px 0 0}
+  dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .costs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .cost{border:1px solid var(--line);border-radius:10px;padding:12px}
+  .cost.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .cost b{font-size:1.4rem;display:block}
+  button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  details summary{cursor:pointer;font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:.9rem}
+  th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+  td input{padding:6px 8px}
+  .muted{color:var(--muted)} .small{font-size:.85rem}
+  footer{max-width:860px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hearing Aid Repair Checker</h1>
+  <button id="openSettings" aria-controls="settings">Settings</button>
+</header>
+<main>
+  <section class="card">
+    <div class="search">
+      <label for="q">Type the hearing aid model</label>
+      <input id="q" type="search" autocomplete="off" placeholder="e.g. Audeo P90-R, Genesis AI 24, Moment 440" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list">
+      <ul id="list" role="listbox" hidden></ul>
+    </div>
+    <p class="hint" id="count"></p>
+  </section>
+
+  <section class="card" id="result" hidden></section>
+
+  <section class="card" id="settings" hidden>
+    <h2 style="margin-top:0;font-size:1.1rem">Settings</h2>
+    <p class="small muted">Saved on this device only. Use Export to copy them to another computer.</p>
+    <h3 style="font-size:1rem">Repair support and warranty, by manufacturer</h3>
+    <div style="overflow:auto"><table id="mfrTable"></table></div>
+    <h3 style="font-size:1rem">Repair prices (£) by technology level</h3>
+    <p class="small muted">Premium is the top level (e.g. 90 / 2400 / 440 / 9), Essential the lowest.</p>
+    <div style="overflow:auto"><table id="priceTable"></table></div>
+    <h3 style="font-size:1rem">Add models (e.g. Coselgi, AudioNova)</h3>
+    <p class="small muted">Paste CSV lines: <code>manufacturer,model,launch_year,discontinued_year,level</code> (level = premium/advanced/standard/essential; discontinued year may be blank).</p>
+    <textarea id="extraCsv" rows="5" placeholder="AudioNova,AudioNova N1-R,2023,,premium"></textarea>
+    <p><button class="primary" id="saveSettings">Save settings</button>
+       <button id="exportSettings">Export</button>
+       <button id="importSettings">Import</button>
+       <input type="file" id="importFile" accept=".json" hidden></p>
+  </section>
+</main>
+<footer>
+  Repair end dates are estimates: model's successor launch year + the support years set in Settings,
+  unless an official date has been entered for that model. Always confirm with the manufacturer's current repair list.
+  <span id="gen"></span>
+</footer>
+
+<script>
+const DATA = /*__DATA__*/null;
+const BANDS = ["premium","advanced","standard","essential"];
+const BAND_LABEL = {premium:"Premium",advanced:"Advanced",standard:"Standard",essential:"Essential"};
+const KEY = "harc-settings-v1";
+const $ = s => document.querySelector(s);
+
+function defaults(){
+  const mfrs = [...new Set(DATA.families.map(f=>f.m)), "Coselgi", "AudioNova"];
+  const s = {mfr:{}, overrides:{}, extraCsv:""};
+  for (const m of mfrs) s.mfr[m] = {support:5, warranty:"", prices:Object.fromEntries(BANDS.map(b=>[b,{inW:"",outW:""}]))};
+  return s;
+}
+function load(){
+  const d = defaults();
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { for (const m in s.mfr) d.mfr[m] = s.mfr[m]; d.overrides = s.overrides||{}; d.extraCsv = s.extraCsv||""; } } catch(e){}
+  return d;
+}
+let S = load();
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+// ---- model index ----
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9+]+/g," ").trim();
+const squash = s => norm(s).replace(/ /g,"");
+let MODELS = [];
+function buildIndex(){
+  MODELS = DATA.models.map(([name,fid,band]) => {
+    const f = DATA.families[fid];
+    return {name, band, f, key: norm(f.m+" "+name), sq: squash(name)};
+  });
+  let extraId = 10000;
+  for (const line of (S.extraCsv||"").split(/\r?\n/)) {
+    const [m,name,year,disc,band] = line.split(",").map(x=>(x||"").trim());
+    if (!m || !name) continue;
+    const f = {id:"x"+(extraId++), m, plat:"(added)", year:+year||null, disc:+disc||null, conf:"user", note:"Added in Settings.", repair:true, name};
+    MODELS.push({name, band:BANDS.includes(band)?band:"standard", f, key:norm(m+" "+name), sq:squash(name)});
+  }
+  $("#count").textContent = `${MODELS.length.toLocaleString()} models from ${new Set(MODELS.map(x=>x.f.m)).size} manufacturers, 2009 to date.`;
+}
+
+function search(q){
+  const nq = norm(q); if (!nq) return [];
+  const toks = nq.split(" "), sq = squash(q);
+  const out = [];
+  for (const x of MODELS) {
+    let score = 0;
+    if (x.sq.startsWith(sq)) score = 3;
+    else if (x.sq.includes(sq)) score = 2;
+    else if (toks.every(t => x.key.includes(t) || x.sq.includes(t))) score = 1;
+    if (score) out.push([score, x]);
+  }
+  out.sort((a,b)=> b[0]-a[0] || b[1].f.year-a[1].f.year || a[1].name.length-b[1].name.length);
+  return out.slice(0,15).map(o=>o[1]);
+}
+
+// ---- autocomplete UI ----
+const q = $("#q"), list = $("#list");
+let hits = [], sel = -1;
+function render(){
+  list.innerHTML = hits.map((x,i)=>`<li role="option" id="o${i}" aria-selected="${i===sel}" data-i="${i}"><span>${esc(x.name)}</span><small>${esc(x.f.m)} · ${x.f.year||""}</small></li>`).join("");
+  list.hidden = !hits.length; q.setAttribute("aria-expanded", String(!!hits.length));
+  if (sel>=0) { q.setAttribute("aria-activedescendant","o"+sel); list.children[sel]?.scrollIntoView({block:"nearest"}); }
+}
+q.addEventListener("input", ()=>{ hits = search(q.value); sel = hits.length?0:-1; render(); });
+q.addEventListener("keydown", e=>{
+  if (e.key==="ArrowDown"){ sel=Math.min(sel+1,hits.length-1); render(); e.preventDefault(); }
+  else if (e.key==="ArrowUp"){ sel=Math.max(sel-1,0); render(); e.preventDefault(); }
+  else if (e.key==="Enter" && hits[sel]){ choose(hits[sel]); e.preventDefault(); }
+  else if (e.key==="Escape"){ hits=[]; render(); }
+});
+list.addEventListener("mousedown", e=>{ const li=e.target.closest("li"); if(li){ choose(hits[+li.dataset.i]); e.preventDefault(); }});
+q.addEventListener("blur", ()=>setTimeout(()=>{hits=[];render();},100));
+
+let current = null;
+function choose(x){ current = x; q.value = x.name; hits=[]; render(); showResult(); }
+
+// ---- repairability ----
+function assess(x){
+  const f = x.f, now = new Date(), y = now.getFullYear();
+  const ms = S.mfr[f.m] || {support:5};
+  const ov = S.overrides[f.m+"|"+f.name];
+  if (!f.repair) return {cls:"info", text:"Not repaired — device is replaced", end:null, how:f.note};
+  let endDate=null, how;
+  if (ov && ov.end) { endDate = new Date(ov.end+"-01T00:00:00"); endDate.setMonth(endDate.getMonth()+1); endDate.setDate(0); how = "Official date entered in this checker."; }
+  else if (f.disc) { endDate = new Date(f.disc + (+ms.support||5), 11, 31); how = `Estimate: superseded ${f.disc} + ${+ms.support||5} years support.`; }
+  if (!endDate) return {cls:"ok", text:"Repairable — current model", end:null, how:"No successor yet, so still in production."};
+  const monthsLeft = (endDate - now) / (1000*60*60*24*30.4);
+  const endTxt = endDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  if (monthsLeft < 0) return {cls:"bad", text:"Likely no longer repairable", end:endTxt, how};
+  if (monthsLeft <= 12) return {cls:"warn", text:"Repairable — support ending soon", end:endTxt, how};
+  return {cls:"ok", text:"Repairable", end:endTxt, how};
+}
+const money = v => v===""||v==null ? null : "£"+Number(v).toFixed(2).replace(/\.00$/,"");
+
+function showResult(){
+  const x = current; if (!x) return;
+  const f = x.f, a = assess(x), ms = S.mfr[f.m] || defaults().mfr[f.m] || {prices:{}};
+  const price = (ms.prices||{})[x.band] || {};
+  const ovKey = f.m+"|"+f.name, ov = S.overrides[ovKey] || {};
+  const r = $("#result"); r.hidden = false;
+  r.innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start">
+      <div><div class="muted small">${esc(f.m)}</div><h2 style="margin:2px 0 0;font-size:1.4rem">${esc(x.name)}</h2></div>
+      <span class="badge ${a.cls}">${a.text}</span>
+    </div>
+    <dl>
+      <dt>Platform / family</dt><dd>${esc(f.plat)} · ${esc(f.name)}</dd>
+      <dt>Launched</dt><dd>${f.year||"—"}</dd>
+      <dt>Superseded</dt><dd>${f.disc || "Not yet"}</dd>
+      <dt>Repairs until</dt><dd>${a.end || "—"} <span class="muted small">${esc(a.how||"")}</span></dd>
+      <dt>Technology level</dt><dd>${BAND_LABEL[x.band]}</dd>
+      <dt>Data confidence</dt><dd>${esc(f.conf)}${f.note?` · <span class="muted">${esc(f.note)}</span>`:""}</dd>
+    </dl>
+    ${f.repair ? `
+    <div class="row" style="margin-top:16px">
+      <div><label for="pd">Date fitted / purchased</label><input type="date" id="pd" value="${esc(sessionStorage.getItem("pd")||"")}"></div>
+      <div><label>Warranty</label><div id="wstatus" style="padding:10px 0"></div></div>
+    </div>
+    <div class="costs">
+      <div class="cost" id="cIn"><span class="muted small">In warranty</span><b>${money(price.inW) ?? "Not set"}</b></div>
+      <div class="cost" id="cOut"><span class="muted small">Out of warranty</span><b>${money(price.outW) ?? "Not set"}</b></div>
+    </div>
+    <p class="hint">Prices come from Settings (${esc(f.m)}, ${BAND_LABEL[x.band]}).</p>` : ""}
+    <details style="margin-top:12px"><summary>Enter official repair end date for ${esc(f.name)}</summary>
+      <div class="row" style="margin-top:10px">
+        <div><label for="ovEnd">Last repair month</label><input type="month" id="ovEnd" value="${esc(ov.end||"")}"></div>
+        <div style="align-self:end"><button id="ovSave" class="primary">Save</button> <button id="ovClear">Clear</button></div>
+      </div>
+    </details>`;
+  const pd = $("#pd");
+  if (pd){ const upd = ()=>{ sessionStorage.setItem("pd", pd.value); warranty(pd.value, ms); }; pd.addEventListener("input", upd); upd(); }
+  $("#ovSave").onclick = ()=>{ S.overrides[ovKey] = {end:$("#ovEnd").value}; save(); showResult(); };
+  $("#ovClear").onclick = ()=>{ delete S.overrides[ovKey]; save(); showResult(); };
+}
+function warranty(date, ms){
+  const w = $("#wstatus"), yrs = parseFloat(ms.warranty);
+  $("#cIn").classList.remove("active"); $("#cOut").classList.remove("active");
+  if (!date){ w.innerHTML = `<span class="muted">Enter the date to check</span>`; return; }
+  if (!yrs){ w.innerHTML = `<span class="muted">Set warranty length for ${esc(current.f.m)} in Settings</span>`; return; }
+  const end = new Date(date); end.setMonth(end.getMonth()+Math.round(yrs*12));
+  const inW = end > new Date();
+  w.innerHTML = `<span class="badge ${inW?"ok":"warn"}">${inW?"In warranty":"Out of warranty"}</span> <span class="small muted">${inW?"until":"ended"} ${end.toLocaleDateString("en-GB")}</span>`;
+  $(inW?"#cIn":"#cOut").classList.add("active");
+}
+
+// ---- settings ----
+function renderSettings(){
+  const ms = Object.keys(S.mfr);
+  $("#mfrTable").innerHTML = `<tr><th>Manufacturer</th><th>Repair support after superseded (years)</th><th>Warranty (years)</th></tr>` +
+    ms.map(m=>`<tr><td>${esc(m)}</td><td><input type="number" min="0" step="1" data-m="${esc(m)}" data-k="support" value="${esc(S.mfr[m].support)}"></td>
+      <td><input type="number" min="0" step="0.5" data-m="${esc(m)}" data-k="warranty" value="${esc(S.mfr[m].warranty)}" placeholder="Not set"></td></tr>`).join("");
+  $("#priceTable").innerHTML = `<tr><th>Manufacturer</th><th>Level</th><th>In warranty</th><th>Out of warranty</th></tr>` +
+    ms.flatMap(m=>BANDS.map((b,i)=>`<tr><td>${i?"":esc(m)}</td><td>${BAND_LABEL[b]}</td>
+      <td><input type="number" min="0" step="0.01" data-m="${esc(m)}" data-b="${b}" data-k="inW" value="${esc(S.mfr[m].prices[b].inW)}" placeholder="Not set"></td>
+      <td><input type="number" min="0" step="0.01" data-m="${esc(m)}" data-b="${b}" data-k="outW" value="${esc(S.mfr[m].prices[b].outW)}" placeholder="Not set"></td></tr>`)).join("");
+  $("#extraCsv").value = S.extraCsv;
+}
+$("#openSettings").onclick = ()=>{ const s=$("#settings"); s.hidden=!s.hidden; if(!s.hidden){ renderSettings(); s.scrollIntoView({behavior:"smooth"}); } };
+$("#saveSettings").onclick = ()=>{
+  document.querySelectorAll("#settings input[data-m]").forEach(i=>{
+    const m=S.mfr[i.dataset.m]; if (i.dataset.b) m.prices[i.dataset.b][i.dataset.k]=i.value; else m[i.dataset.k]=i.value;
+  });
+  S.extraCsv = $("#extraCsv").value; save(); buildIndex(); showResult(); alert("Settings saved.");
+};
+$("#exportSettings").onclick = ()=>{
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));
+  a.download="repair-checker-settings.json"; a.click();
+};
+$("#importSettings").onclick = ()=>$("#importFile").click();
+$("#importFile").onchange = async e=>{
+  try { const s = JSON.parse(await e.target.files[0].text()); localStorage.setItem(KEY, JSON.stringify(s)); S = load(); buildIndex(); renderSettings(); showResult(); alert("Settings imported."); }
+  catch(err){ alert("That file could not be read."); }
+};
+
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+buildIndex();
+$("#gen").textContent = ` Model data compiled ${DATA.generated}.`;
+</script>
+</body>
+</html>
