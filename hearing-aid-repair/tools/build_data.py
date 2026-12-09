@@ -13,9 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # in the same line launches, unless "disc" is given.
 P4 = ["90", "70", "50", "30"]
 F = []
-def fam(m, line, plat, year, tpl, tiers, styles, conf="high", note="", disc=None, repair=True, kind="aid"):
+def fam(m, line, plat, year, tpl, tiers, styles, conf="high", note="", disc=None, repair=True, kind="aid", official=None):
     F.append(dict(m=m, line=line, plat=plat, year=year, tpl=tpl, tiers=tiers,
-                  styles=styles, conf=conf, note=note, disc=disc, repair=repair, kind=kind))
+                  styles=styles, conf=conf, note=note, disc=disc, repair=repair, kind=kind, official=official))
 
 # ---------------- Phonak ----------------
 fam("Phonak","ph-ric","Core",2009,"Exélia Art {t}{s}",["M","P","SP"],[""],"medium","Pre-2010 but common in field.")
@@ -126,6 +126,27 @@ fam("Unitron","un-prem","Vivante",2023,"{s} {t}",U5,["Moxi V-R","Moxi V-RT","Mox
 fam("Unitron","un-ativo","Ativo",2024,"Ativo {s}",[""],["RIC","BTE"],"high","Oct 2024; not sold in US.")
 fam("Unitron","un-prem","Smile",2025,"{s} {t}",U5,["Moxi S-R"],"high","May 2025.")
 
+# ---- Starkey UK official repair list (email from Starkey UK technical support, Dec 2026) ----
+SK_SRC = "Starkey UK repair list (Dec 2026)"
+SK_JUN = {"end":"2026-06-30", "src":SK_SRC+": no longer supported from 30 June 2026."}
+SK_OLDER = {"end":"2026-06-30", "src":"Older than models Starkey stopped repairing on 30 June 2026."}
+fam("Starkey","sk-axio","Axio",None,"Axio{t}{s}",[""],[""],"high",disc=2016,official=SK_JUN)
+fam("Starkey","sk-magnum","Magnum Ear",None,"Magnum Ear ITE{t}{s}",[""],[""],"high",disc=2016,official=SK_JUN)
+fam("Starkey","sk-soundgear","SoundGear",None,"SoundGear {s}",[""],["Platinum","Sport","Pro Tect"],"high",disc=2016,official=SK_JUN)
+fam("Starkey","sk-easyfit","Easy Fit",None,"Easy Fit Stock CIC{t}{s}",[""],[""],"high",disc=2016,
+    official={"end":"2026-10-30","src":SK_SRC+": no longer supported from 30 October 2026."})
+for f in F:
+    if f["m"] != "Starkey" or f["official"]: continue
+    p = f["plat"]
+    if p in ("X Series","3 Series","Z Series","Halo","Halo 2"): f["official"] = SK_JUN
+    elif p in ("S Series","Wi Series","AMP"): f["official"] = SK_OLDER
+    elif p in ("Muse","Muse iQ","Evolv AI"):
+        f["official"] = {"status":"supported","src":SK_SRC+": supported. Starkey says Muse and Evolv will become obsolete in the coming years."}
+    elif p in ("Genesis AI","Edge AI","Omega AI","Omega AI+"):
+        f["official"] = {"status":"supported","src":SK_SRC+": supported."}
+    elif p in ("Livio AI","Livio","Livio Edge AI"):
+        f["official"] = {"status":"unlisted","src":"Not named in Starkey's Dec 2026 repair list (neither supported nor obsolete). Check with Starkey."}
+
 # ---------------- AudioNova (Sonova own brand, Unitron-based) ----------------
 # Families and tech levels from the Boots fitting software (Dec 2026). Launch
 # years are inferred from the matching Unitron platform; S = Smile (latest).
@@ -151,6 +172,8 @@ acc("Phonak", ["Phonak TV Connector","Phonak PartnerMic","Roger On","Roger On iN
                "Roger Touchscreen Mic","Roger EasyPen","Roger MyLink","Roger X receiver","Roger 21 receiver",
                "Phonak RemoteControl","Phonak TVLink II","Phonak ComPilot II","Phonak ComPilot Air II","Phonak RemoteMic"],
     "Phonak digital wireless accessory.")
+fam("Starkey","acc-starlink","Accessory",None,"StarLink Remote Control 1.0",[""],[""],"high","Starkey accessory.",kind="acc",
+    official={"end":"2026-10-30","src":"Starkey UK repair list (Dec 2026): no longer supported from 30 October 2026."})
 acc("Starkey", ["Starkey TV Streamer","Starkey Remote Microphone+","Starkey Table Microphone","Starkey Mini Remote Microphone",
                 "Starkey Remote","SurfLink Media 2","SurfLink Mobile 2","SurfLink Remote Microphone 2"],
     "Starkey digital wireless accessory.")
@@ -178,7 +201,7 @@ for i, f in enumerate(F):
     date_ok = f["repair"] and (f["plat"] in CURRENT_GENS.get(f["m"], []) or disc is None)
     if f["kind"] == "acc": date_ok = True
     families.append(dict(id=i, m=f["m"], plat=f["plat"], year=f["year"], disc=disc, dateOk=date_ok, kind=f["kind"],
-                         conf=f["conf"], note=f["note"], repair=f["repair"], name=fam_name))
+                         conf=f["conf"], note=f["note"], repair=f["repair"], name=fam_name, official=f["official"]))
     for ti, t in enumerate(f["tiers"]):
         for s in f["styles"]:
             name = " ".join(f["tpl"].replace("{t}", t).replace("{s}", s).split()).strip(" -")

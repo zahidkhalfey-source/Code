@@ -83,8 +83,7 @@
   </section>
 </main>
 <footer>
-  Repair end dates are estimates: model's successor launch year + the support years set in Settings,
-  unless an official date has been entered for that model. Always confirm with the manufacturer's current repair list.
+  Starkey repairability comes from Starkey UK's repair list (December 2026). Other repair end dates are estimates (successor launch year + support years in Settings) unless an official date has been entered. Always confirm with the manufacturer's current repair list.
   <span id="gen"></span>
 </footer>
 
@@ -181,6 +180,15 @@ function assess(x){
   const ov = S.overrides[f.m+"|"+f.name];
   if (!f.repair) return {cls:"info", text:"Not repaired — device is replaced", end:null, how:f.note};
   let endDate=null, how;
+  const off = f.official;
+  if (!(ov && ov.end) && off) {
+    if (off.status === "supported") return {cls:"ok", text:`Repairable — confirmed by ${f.m}`, end:"No end date announced", how:off.src, official:true};
+    if (off.status === "unlisted") return {cls:"warn", text:`Check with ${f.m}`, end:"Unknown", how:off.src, official:true};
+    if (off.end) { const d = new Date(off.end+"T23:59:59");
+      const endTxt = d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+      return d < now ? {cls:"bad", text:`Not repairable — obsolete at ${f.m}`, end:endTxt, how:off.src, official:true, obsolete:true}
+                     : {cls:"warn", text:"Repairable — support ending soon", end:endTxt, how:off.src, official:true}; }
+  }
   if (ov && ov.end) { endDate = new Date(ov.end+"-01T00:00:00"); endDate.setMonth(endDate.getMonth()+1); endDate.setDate(0); how = "Official date entered in this checker."; }
   else if (f.disc) { endDate = new Date(f.disc + (+ms.support||5), 11, 31); how = `Estimate: superseded ${f.disc} + ${+ms.support||5} years support.`; }
   if (!endDate) return {cls:"ok", text:"Repairable — current model", end:null, how:"No successor yet, so still in production."};
@@ -195,6 +203,15 @@ const money = v => v===""||v==null ? null : (+v===0 ? "No charge" : "£"+Number(
 function showAccessory(x){
   const f = x.f, C = S.charges, price = f.m==="Starkey" ? C.accStarkey : C.accPhonak;
   const r = $("#result"); r.hidden = false;
+  const off = f.official;
+  if (off && off.end && new Date(off.end+"T23:59:59") < new Date()) {
+    r.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start">
+      <div><div class="muted small">${esc(f.m)} accessory</div><h2 style="margin:2px 0 0;font-size:1.4rem">${esc(x.name)}</h2></div>
+      <span class="badge bad">Not repairable — obsolete at ${esc(f.m)}</span></div>
+      <dl><dt>Repairs ended</dt><dd>${new Date(off.end).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})} <span class="muted small">${esc(off.src)}</span></dd></dl>
+      <p><b>${esc(f.m)} no longer repairs this accessory.</b></p>`;
+    return;
+  }
   r.innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start">
       <div><div class="muted small">${esc(f.m)} accessory</div><h2 style="margin:2px 0 0;font-size:1.4rem">${esc(x.name)}</h2></div>
@@ -240,13 +257,14 @@ function showResult(){
     <dl>
       <dt>Platform / family</dt><dd>${esc(f.plat)} · ${esc(f.name)}</dd>
       <dt>Launched</dt><dd>${f.year||"—"}</dd>
-      <dt>Superseded</dt><dd>${f.disc || "Not yet"}</dd>
+      ${f.official ? "" : `<dt>Superseded</dt><dd>${f.disc || "Not yet"}</dd>`}
       <dt>Repairs until</dt><dd>${a.end || "—"} <span class="muted small">${esc(a.how||"")}</span></dd>
       <dt>Technology level</dt><dd>${BAND_LABEL[x.band]}</dd>
       <dt>Type</dt><dd>${x.custom ? "Custom (in-the-ear)" : "Standard (behind / receiver-in-ear)"}</dd>
       <dt>Data confidence</dt><dd>${esc(f.conf)}${f.note?` · <span class="muted">${esc(f.note)}</span>`:""}</dd>
     </dl>
-    ${f.repair ? `
+    ${a.obsolete ? `<p style="margin:16px 0 0"><b>${esc(f.m)} no longer repairs this model.</b> It cannot be sent off for repair.</p>` : ""}
+    ${f.repair && !a.obsolete ? `
     <div class="row" style="margin-top:16px">
       ${f.dateOk ? `<div><label for="pd">Date fitted / purchased</label><input type="date" id="pd" min="${f.year||2009}-01-01" max="${new Date().toISOString().slice(0,10)}" value="${esc(sessionStorage.getItem("pd")||"")}"></div>`
         : `<div><label>Date fitted / purchased</label><p class="small muted" style="margin:10px 0 0">Not needed: ${esc(f.plat)} is not a current or previous generation, so it is outside the 4-year warranty.</p></div>`}
@@ -281,7 +299,7 @@ function showResult(){
       </div>
     </details>`;
   const pd = $("#pd");
-  if (f.repair){ const upd = ()=>{ if (pd) sessionStorage.setItem("pd", pd.value); warranty(pd ? pd.value : "old", ms, price); };
+  if (f.repair && !a.obsolete){ const upd = ()=>{ if (pd) sessionStorage.setItem("pd", pd.value); warranty(pd ? pd.value : "old", ms, price); };
     pd?.addEventListener("input", upd); $("#dmg")?.addEventListener("change", upd);
     $("#aidRep")?.addEventListener("change", upd);
     document.querySelectorAll(".ep, #epDate, [name=epWhy]").forEach(e=>e.addEventListener("input", upd));

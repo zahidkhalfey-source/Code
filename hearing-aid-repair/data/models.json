@@ -12,7 +12,8 @@
 "conf": "medium",
 "note": "Pre-2010 but common in field.",
 "repair": true,
-"name": "Exélia Art"
+"name": "Exélia Art",
+"official": null
 },
 {
 "id": 1,
@@ -25,7 +26,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Versata Art"
+"name": "Versata Art",
+"official": null
 },
 {
 "id": 2,
@@ -38,7 +40,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Audéo S"
+"name": "Audéo S",
+"official": null
 },
 {
 "id": 3,
@@ -51,7 +54,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Ambra"
+"name": "Ambra",
+"official": null
 },
 {
 "id": 4,
@@ -64,7 +68,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Ambra"
+"name": "Ambra",
+"official": null
 },
 {
 "id": 5,
@@ -77,7 +82,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Solana"
+"name": "Solana",
+"official": null
 },
 {
 "id": 6,
@@ -90,7 +96,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Solana"
+"name": "Solana",
+"official": null
 },
 {
 "id": 7,
@@ -103,7 +110,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Cassia"
+"name": "Cassia",
+"official": null
 },
 {
 "id": 8,
@@ -116,7 +124,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Cassia"
+"name": "Cassia",
+"official": null
 },
 {
 "id": 9,
@@ -129,7 +138,8 @@
 "conf": "low",
 "note": "",
 "repair": true,
-"name": "Certena"
+"name": "Certena",
+"official": null
 },
 {
 "id": 10,
@@ -142,7 +152,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Certena"
+"name": "Certena",
+"official": null
 },
 {
 "id": 11,
@@ -155,7 +166,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Naída S"
+"name": "Naída S",
+"official": null
 },
 {
 "id": 12,
@@ -168,7 +180,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo Q"
+"name": "Audéo Q",
+"official": null
 },
 {
 "id": 13,
@@ -181,7 +194,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Bolero Q"
+"name": "Bolero Q",
+"official": null
 },
 {
 "id": 14,
@@ -194,7 +208,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Naída Q"
+"name": "Naída Q",
+"official": null
 },
 {
 "id": 15,
@@ -207,7 +222,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Virto Q"
+"name": "Virto Q",
+"official": null
 },
 {
 "id": 16,
@@ -220,7 +236,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Sky Q"
+"name": "Sky Q",
+"official": null
 },
 {
 "id": 17,
@@ -233,7 +250,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Baseo Q"
+"name": "Baseo Q",
+"official": null
 },
 {
 "id": 18,
@@ -246,7 +264,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo V"
+"name": "Audéo V",
+"official": null
 },
 {
 "id": 19,
@@ -259,7 +278,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Bolero V"
+"name": "Bolero V",
+"official": null
 },
 {
 "id": 20,
@@ -272,7 +292,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Naída V"
+"name": "Naída V",
+"official": null
 },
 {
 "id": 21,
@@ -285,7 +306,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Virto V"
+"name": "Virto V",
+"official": null
 },
 {
 "id": 22,
@@ -298,7 +320,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Sky V"
+"name": "Sky V",
+"official": null
 },
 {
 "id": 23,
@@ -311,7 +334,8 @@
 "conf": "high",
 "note": "B-Direct added 2017.",
 "repair": true,
-"name": "Audéo B"
+"name": "Audéo B",
+"official": null
 },
 {
 "id": 24,
@@ -324,7 +348,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Bolero B"
+"name": "Bolero B",
+"official": null
 },
 {
 "id": 25,
@@ -337,7 +362,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Naída B"
+"name": "Naída B",
+"official": null
 },
 {
 "id": 26,
@@ -350,7 +376,8 @@
 "conf": "high",
 "note": "B-Titanium added 2017.",
 "repair": true,
-"name": "Virto B"
+"name": "Virto B",
+"official": null
 },
 {
 "id": 27,
@@ -363,7 +390,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Sky B"
+"name": "Sky B",
+"official": null
 },
 {
 "id": 28,
@@ -376,7 +404,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo M"
+"name": "Audéo M",
+"official": null
 },
 {
 "id": 29,
@@ -389,7 +418,8 @@
 "conf": "high",
 "note": "No Bolero successor after Marvel; end of sale approx. 2022.",
 "repair": true,
-"name": "Bolero M"
+"name": "Bolero M",
+"official": null
 },
 {
 "id": 30,
@@ -402,7 +432,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Naída M"
+"name": "Naída M",
+"official": null
 },
 {
 "id": 31,
@@ -415,7 +446,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Virto M"
+"name": "Virto M",
+"official": null
 },
 {
 "id": 32,
@@ -428,7 +460,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Sky M"
+"name": "Sky M",
+"official": null
 },
 {
 "id": 33,
@@ -441,7 +474,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo P"
+"name": "Audéo P",
+"official": null
 },
 {
 "id": 34,
@@ -454,7 +488,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo Life P"
+"name": "Audéo Life P",
+"official": null
 },
 {
 "id": 35,
@@ -467,7 +502,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Naída P"
+"name": "Naída P",
+"official": null
 },
 {
 "id": 36,
@@ -480,7 +516,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Virto P"
+"name": "Virto P",
+"official": null
 },
 {
 "id": 37,
@@ -493,7 +530,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo L"
+"name": "Audéo L",
+"official": null
 },
 {
 "id": 38,
@@ -506,7 +544,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Audéo Life L"
+"name": "Audéo Life L",
+"official": null
 },
 {
 "id": 39,
@@ -519,7 +558,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Slim L"
+"name": "Slim L",
+"official": null
 },
 {
 "id": 40,
@@ -532,7 +572,8 @@
 "conf": "high",
 "note": "Aug 2023. No Naída Infinio announced.",
 "repair": true,
-"name": "Naída L"
+"name": "Naída L",
+"official": null
 },
 {
 "id": 41,
@@ -545,7 +586,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Sky L"
+"name": "Sky L",
+"official": null
 },
 {
 "id": 42,
@@ -558,7 +600,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "CROS L"
+"name": "CROS L",
+"official": null
 },
 {
 "id": 43,
@@ -571,7 +614,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo I"
+"name": "Audéo I",
+"official": null
 },
 {
 "id": 44,
@@ -584,7 +628,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo Sphere I"
+"name": "Audéo Sphere I",
+"official": null
 },
 {
 "id": 45,
@@ -597,7 +642,8 @@
 "conf": "high",
 "note": "Oct 2025; firmware upgrade from Infinio.",
 "repair": true,
-"name": "Audéo Infinio Ultra I"
+"name": "Audéo Infinio Ultra I",
+"official": null
 },
 {
 "id": 46,
@@ -610,7 +656,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Audéo Infinio Ultra Sphere I"
+"name": "Audéo Infinio Ultra Sphere I",
+"official": null
 },
 {
 "id": 47,
@@ -623,7 +670,8 @@
 "conf": "high",
 "note": "Aug 2025, first rechargeable custom.",
 "repair": true,
-"name": "Virto R Infinio I"
+"name": "Virto R Infinio I",
+"official": null
 },
 {
 "id": 48,
@@ -636,7 +684,8 @@
 "conf": "low",
 "note": "Single source (AudiologyOnline, Jun 2026); included on request, verify.",
 "repair": true,
-"name": "Virto Infinio I"
+"name": "Virto Infinio I",
+"official": null
 },
 {
 "id": 49,
@@ -649,7 +698,8 @@
 "conf": "medium",
 "note": "Launched 24 Aug 2026; tech levels unverified.",
 "repair": true,
-"name": "Audéo EON R"
+"name": "Audéo EON R",
+"official": null
 },
 {
 "id": 50,
@@ -662,7 +712,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Audéo EON Sphere"
+"name": "Audéo EON Sphere",
+"official": null
 },
 {
 "id": 51,
@@ -675,7 +726,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "CROS EON R"
+"name": "CROS EON R",
+"official": null
 },
 {
 "id": 52,
@@ -688,7 +740,8 @@
 "conf": "medium",
 "note": "Extended-wear, subscription device: replaced rather than repaired.",
 "repair": false,
-"name": "Lyric"
+"name": "Lyric",
+"official": null
 },
 {
 "id": 53,
@@ -701,7 +754,11 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "S Series iQ"
+"name": "S Series iQ",
+"official": {
+"end": "2026-06-30",
+"src": "Older than models Starkey stopped repairing on 30 June 2026."
+}
 },
 {
 "id": 54,
@@ -714,7 +771,11 @@
 "conf": "medium",
 "note": "Customs added 2012.",
 "repair": true,
-"name": "Wi Series"
+"name": "Wi Series",
+"official": {
+"end": "2026-06-30",
+"src": "Older than models Starkey stopped repairing on 30 June 2026."
+}
 },
 {
 "id": 55,
@@ -727,7 +788,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "X Series X"
+"name": "X Series X",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
 },
 {
 "id": 56,
@@ -740,7 +805,11 @@
 "conf": "high",
 "note": "Xino Tinnitus Jan 2013.",
 "repair": true,
-"name": "Xino"
+"name": "Xino",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
 },
 {
 "id": 57,
@@ -753,7 +822,11 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "AMP"
+"name": "AMP",
+"official": {
+"end": "2026-06-30",
+"src": "Older than models Starkey stopped repairing on 30 June 2026."
+}
 },
 {
 "id": 58,
@@ -766,7 +839,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "3 Series i"
+"name": "3 Series i",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
 },
 {
 "id": 59,
@@ -779,7 +856,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Halo i"
+"name": "Halo i",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
 },
 {
 "id": 60,
@@ -792,7 +873,11 @@
 "conf": "high",
 "note": "Incl. SoundLens IIC.",
 "repair": true,
-"name": "Z Series i"
+"name": "Z Series i",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
 },
 {
 "id": 61,
@@ -805,7 +890,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Halo 2"
+"name": "Halo 2",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
 },
 {
 "id": 62,
@@ -818,7 +907,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Muse i"
+"name": "Muse i",
+"official": {
+"status": "supported",
+"src": "Starkey UK repair list (Dec 2026): supported. Starkey says Muse and Evolv will become obsolete in the coming years."
+}
 },
 {
 "id": 63,
@@ -831,7 +924,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "SoundLens Synergy i"
+"name": "SoundLens Synergy i",
+"official": {
+"status": "supported",
+"src": "Starkey UK repair list (Dec 2026): supported. Starkey says Muse and Evolv will become obsolete in the coming years."
+}
 },
 {
 "id": 64,
@@ -844,7 +941,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Muse iQ"
+"name": "Muse iQ",
+"official": {
+"status": "supported",
+"src": "Starkey UK repair list (Dec 2026): supported. Starkey says Muse and Evolv will become obsolete in the coming years."
+}
 },
 {
 "id": 65,
@@ -857,7 +958,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Livio AI"
+"name": "Livio AI",
+"official": {
+"status": "unlisted",
+"src": "Not named in Starkey's Dec 2026 repair list (neither supported nor obsolete). Check with Starkey."
+}
 },
 {
 "id": 66,
@@ -870,7 +975,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Livio"
+"name": "Livio",
+"official": {
+"status": "unlisted",
+"src": "Not named in Starkey's Dec 2026 repair list (neither supported nor obsolete). Check with Starkey."
+}
 },
 {
 "id": 67,
@@ -883,7 +992,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Livio Edge AI"
+"name": "Livio Edge AI",
+"official": {
+"status": "unlisted",
+"src": "Not named in Starkey's Dec 2026 repair list (neither supported nor obsolete). Check with Starkey."
+}
 },
 {
 "id": 68,
@@ -896,7 +1009,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Evolv AI"
+"name": "Evolv AI",
+"official": {
+"status": "supported",
+"src": "Starkey UK repair list (Dec 2026): supported. Starkey says Muse and Evolv will become obsolete in the coming years."
+}
 },
 {
 "id": 69,
@@ -909,7 +1026,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Genesis AI"
+"name": "Genesis AI",
+"official": {
+"status": "supported",
+"src": "Starkey UK repair list (Dec 2026): supported."
+}
 },
 {
 "id": 70,
@@ -922,7 +1043,11 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Edge AI"
+"name": "Edge AI",
+"official": {
+"status": "supported",
+"src": "Starkey UK repair list (Dec 2026): supported."
+}
 },
 {
 "id": 71,
@@ -935,7 +1060,11 @@
 "conf": "high",
 "note": "Oct 2025.",
 "repair": true,
-"name": "Omega AI"
+"name": "Omega AI",
+"official": {
+"status": "supported",
+"src": "Starkey UK repair list (Dec 2026): supported."
+}
 },
 {
 "id": 72,
@@ -948,7 +1077,11 @@
 "conf": "high",
 "note": "1 Oct 2026.",
 "repair": true,
-"name": "Omega AI+"
+"name": "Omega AI+",
+"official": {
+"status": "supported",
+"src": "Starkey UK repair list (Dec 2026): supported."
+}
 },
 {
 "id": 73,
@@ -961,7 +1094,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Passion"
+"name": "Passion",
+"official": null
 },
 {
 "id": 74,
@@ -974,7 +1108,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Mind"
+"name": "Mind",
+"official": null
 },
 {
 "id": 75,
@@ -987,7 +1122,8 @@
 "conf": "high",
 "note": "UK launch Oct 2010.",
 "repair": true,
-"name": "Clear"
+"name": "Clear",
+"official": null
 },
 {
 "id": 76,
@@ -1000,7 +1136,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Super"
+"name": "Super",
+"official": null
 },
 {
 "id": 77,
@@ -1013,7 +1150,8 @@
 "conf": "low",
 "note": "",
 "repair": true,
-"name": "Daily"
+"name": "Daily",
+"official": null
 },
 {
 "id": 78,
@@ -1026,7 +1164,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Dream"
+"name": "Dream",
+"official": null
 },
 {
 "id": 79,
@@ -1039,7 +1178,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Unique"
+"name": "Unique",
+"official": null
 },
 {
 "id": 80,
@@ -1052,7 +1192,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Beyond"
+"name": "Beyond",
+"official": null
 },
 {
 "id": 81,
@@ -1065,7 +1206,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Evoke"
+"name": "Evoke",
+"official": null
 },
 {
 "id": 82,
@@ -1078,7 +1220,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Moment"
+"name": "Moment",
+"official": null
 },
 {
 "id": 83,
@@ -1091,7 +1234,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Moment Sheer"
+"name": "Moment Sheer",
+"official": null
 },
 {
 "id": 84,
@@ -1104,7 +1248,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "SmartRIC"
+"name": "SmartRIC",
+"official": null
 },
 {
 "id": 85,
@@ -1117,7 +1262,8 @@
 "conf": "high",
 "note": "RIC Mar 2025; BTE + rechargeable ITE Oct 2025.",
 "repair": true,
-"name": "Allure"
+"name": "Allure",
+"official": null
 },
 {
 "id": 86,
@@ -1130,7 +1276,8 @@
 "conf": "high",
 "note": "May 2026.",
 "repair": true,
-"name": "Allure AI"
+"name": "Allure AI",
+"official": null
 },
 {
 "id": 87,
@@ -1143,7 +1290,8 @@
 "conf": "high",
 "note": "Jun 2009.",
 "repair": true,
-"name": "Passport"
+"name": "Passport",
+"official": null
 },
 {
 "id": 88,
@@ -1156,7 +1304,8 @@
 "conf": "high",
 "note": "Oct 2009.",
 "repair": true,
-"name": "Latitude"
+"name": "Latitude",
+"official": null
 },
 {
 "id": 89,
@@ -1169,7 +1318,8 @@
 "conf": "low",
 "note": "",
 "repair": true,
-"name": "Indigo"
+"name": "Indigo",
+"official": null
 },
 {
 "id": 90,
@@ -1182,7 +1332,8 @@
 "conf": "low",
 "note": "",
 "repair": true,
-"name": "Shine"
+"name": "Shine",
+"official": null
 },
 {
 "id": 91,
@@ -1195,7 +1346,8 @@
 "conf": "high",
 "note": "Jun 2011.",
 "repair": true,
-"name": "Quantum"
+"name": "Quantum",
+"official": null
 },
 {
 "id": 92,
@@ -1208,7 +1360,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Quantum2"
+"name": "Quantum2",
+"official": null
 },
 {
 "id": 93,
@@ -1221,7 +1374,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Unitron North"
+"name": "Unitron North",
+"official": null
 },
 {
 "id": 94,
@@ -1234,7 +1388,8 @@
 "conf": "medium",
 "note": "",
 "repair": true,
-"name": "Unitron Tempus"
+"name": "Unitron Tempus",
+"official": null
 },
 {
 "id": 95,
@@ -1247,7 +1402,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Unitron Discover"
+"name": "Unitron Discover",
+"official": null
 },
 {
 "id": 96,
@@ -1260,7 +1416,8 @@
 "conf": "high",
 "note": "Mar 2020; end of sale approx. 2024 (Ativo).",
 "repair": true,
-"name": "Shine Rev+"
+"name": "Shine Rev+",
+"official": null
 },
 {
 "id": 97,
@@ -1273,7 +1430,8 @@
 "conf": "high",
 "note": "",
 "repair": true,
-"name": "Unitron Blu"
+"name": "Unitron Blu",
+"official": null
 },
 {
 "id": 98,
@@ -1286,7 +1444,8 @@
 "conf": "high",
 "note": "Stride V-M/V-SP/V-UP added 2024.",
 "repair": true,
-"name": "Unitron Vivante"
+"name": "Unitron Vivante",
+"official": null
 },
 {
 "id": 99,
@@ -1299,7 +1458,8 @@
 "conf": "high",
 "note": "Oct 2024; not sold in US.",
 "repair": true,
-"name": "Ativo"
+"name": "Ativo",
+"official": null
 },
 {
 "id": 100,
@@ -1312,10 +1472,79 @@
 "conf": "high",
 "note": "May 2025.",
 "repair": true,
-"name": "Unitron Smile"
+"name": "Unitron Smile",
+"official": null
 },
 {
 "id": 101,
+"m": "Starkey",
+"plat": "Axio",
+"year": null,
+"disc": 2016,
+"dateOk": false,
+"kind": "aid",
+"conf": "high",
+"note": "",
+"repair": true,
+"name": "Axio",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
+},
+{
+"id": 102,
+"m": "Starkey",
+"plat": "Magnum Ear",
+"year": null,
+"disc": 2016,
+"dateOk": false,
+"kind": "aid",
+"conf": "high",
+"note": "",
+"repair": true,
+"name": "Magnum Ear ITE",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
+},
+{
+"id": 103,
+"m": "Starkey",
+"plat": "SoundGear",
+"year": null,
+"disc": 2016,
+"dateOk": false,
+"kind": "aid",
+"conf": "high",
+"note": "",
+"repair": true,
+"name": "SoundGear",
+"official": {
+"end": "2026-06-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 June 2026."
+}
+},
+{
+"id": 104,
+"m": "Starkey",
+"plat": "Easy Fit",
+"year": null,
+"disc": 2016,
+"dateOk": false,
+"kind": "aid",
+"conf": "high",
+"note": "",
+"repair": true,
+"name": "Easy Fit Stock CIC",
+"official": {
+"end": "2026-10-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 October 2026."
+}
+},
+{
+"id": 105,
 "m": "AudioNova",
 "plat": "North",
 "year": 2015,
@@ -1325,10 +1554,11 @@
 "conf": "low",
 "note": "Year inferred from sister Unitron platform; confirm.",
 "repair": true,
-"name": "NovaS. Elite"
+"name": "NovaS. Elite",
+"official": null
 },
 {
-"id": 102,
+"id": 106,
 "m": "AudioNova",
 "plat": "North",
 "year": 2015,
@@ -1338,10 +1568,11 @@
 "conf": "low",
 "note": "Year inferred from sister Unitron platform; confirm. Tech levels same as Elite (confirmed by Boots).",
 "repair": true,
-"name": "NovaS. Power"
+"name": "NovaS. Power",
+"official": null
 },
 {
-"id": 103,
+"id": 107,
 "m": "AudioNova",
 "plat": "Tempus",
 "year": 2019,
@@ -1351,10 +1582,11 @@
 "conf": "medium",
 "note": "Part of Boots' original AudioNova range (2019); Tempus-based.",
 "repair": true,
-"name": "AudioNova T"
+"name": "AudioNova T",
+"official": null
 },
 {
-"id": 104,
+"id": 108,
 "m": "AudioNova",
 "plat": "Basic+",
 "year": 2019,
@@ -1364,10 +1596,11 @@
 "conf": "low",
 "note": "Year inferred from sister Unitron platform; confirm. Entry level; replaced by AudioNova A (approx.).",
 "repair": true,
-"name": "AN Basic+"
+"name": "AN Basic+",
+"official": null
 },
 {
-"id": 105,
+"id": 109,
 "m": "AudioNova",
 "plat": "Discover",
 "year": 2019,
@@ -1377,10 +1610,11 @@
 "conf": "medium",
 "note": "Part of Boots' original AudioNova range (2019); Discover-based (Unitron Discover Apr 2019).",
 "repair": true,
-"name": "AudioNova D"
+"name": "AudioNova D",
+"official": null
 },
 {
-"id": 106,
+"id": 110,
 "m": "AudioNova",
 "plat": "Discover Next",
 "year": 2020,
@@ -1390,10 +1624,11 @@
 "conf": "medium",
 "note": "Original Boots AudioNova range; assumed Discover Next (Unitron, Mar 2020). Confirm.",
 "repair": true,
-"name": "AudioNova DX"
+"name": "AudioNova DX",
+"official": null
 },
 {
-"id": 107,
+"id": 111,
 "m": "AudioNova",
 "plat": "Blu",
 "year": 2021,
@@ -1403,10 +1638,11 @@
 "conf": "medium",
 "note": "Blu-based (Unitron Blu Apr 2021).",
 "repair": true,
-"name": "AudioNova B"
+"name": "AudioNova B",
+"official": null
 },
 {
-"id": 108,
+"id": 112,
 "m": "AudioNova",
 "plat": "Vivante",
 "year": 2023,
@@ -1416,10 +1652,11 @@
 "conf": "medium",
 "note": "Year inferred from sister Unitron platform; confirm.",
 "repair": true,
-"name": "AudioNova V"
+"name": "AudioNova V",
+"official": null
 },
 {
-"id": 109,
+"id": 113,
 "m": "AudioNova",
 "plat": "Ativo",
 "year": 2024,
@@ -1429,10 +1666,11 @@
 "conf": "medium",
 "note": "Year inferred from sister Unitron platform; confirm. Entry range (Ativo).",
 "repair": true,
-"name": "AudioNova A"
+"name": "AudioNova A",
+"official": null
 },
 {
-"id": 110,
+"id": 114,
 "m": "AudioNova",
 "plat": "Smile",
 "year": 2025,
@@ -1442,59 +1680,8 @@
 "conf": "high",
 "note": "Latest AudioNova platform (Smile).",
 "repair": true,
-"name": "AudioNova S"
-},
-{
-"id": 111,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
-"repair": true,
-"name": "Phonak TV Connector"
-},
-{
-"id": 112,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
-"repair": true,
-"name": "Phonak PartnerMic"
-},
-{
-"id": 113,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
-"repair": true,
-"name": "Roger On"
-},
-{
-"id": 114,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
-"repair": true,
-"name": "Roger On iN"
+"name": "AudioNova S",
+"official": null
 },
 {
 "id": 115,
@@ -1507,7 +1694,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Select"
+"name": "Phonak TV Connector",
+"official": null
 },
 {
 "id": 116,
@@ -1520,7 +1708,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Select iN"
+"name": "Phonak PartnerMic",
+"official": null
 },
 {
 "id": 117,
@@ -1533,7 +1722,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Pen"
+"name": "Roger On",
+"official": null
 },
 {
 "id": 118,
@@ -1546,7 +1736,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Pen iN"
+"name": "Roger On iN",
+"official": null
 },
 {
 "id": 119,
@@ -1559,7 +1750,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Clip-On Mic"
+"name": "Roger Select",
+"official": null
 },
 {
 "id": 120,
@@ -1572,7 +1764,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Table Mic II"
+"name": "Roger Select iN",
+"official": null
 },
 {
 "id": 121,
@@ -1585,7 +1778,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger NeckLoop"
+"name": "Roger Pen",
+"official": null
 },
 {
 "id": 122,
@@ -1598,7 +1792,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Focus II"
+"name": "Roger Pen iN",
+"official": null
 },
 {
 "id": 123,
@@ -1611,7 +1806,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Touchscreen Mic"
+"name": "Roger Clip-On Mic",
+"official": null
 },
 {
 "id": 124,
@@ -1624,7 +1820,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger EasyPen"
+"name": "Roger Table Mic II",
+"official": null
 },
 {
 "id": 125,
@@ -1637,7 +1834,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger MyLink"
+"name": "Roger NeckLoop",
+"official": null
 },
 {
 "id": 126,
@@ -1650,7 +1848,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger X receiver"
+"name": "Roger Focus II",
+"official": null
 },
 {
 "id": 127,
@@ -1663,7 +1862,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger 21 receiver"
+"name": "Roger Touchscreen Mic",
+"official": null
 },
 {
 "id": 128,
@@ -1676,7 +1876,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak RemoteControl"
+"name": "Roger EasyPen",
+"official": null
 },
 {
 "id": 129,
@@ -1689,7 +1890,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak TVLink II"
+"name": "Roger MyLink",
+"official": null
 },
 {
 "id": 130,
@@ -1702,7 +1904,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak ComPilot II"
+"name": "Roger X receiver",
+"official": null
 },
 {
 "id": 131,
@@ -1715,7 +1918,8 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak ComPilot Air II"
+"name": "Roger 21 receiver",
+"official": null
 },
 {
 "id": 132,
@@ -1728,59 +1932,64 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak RemoteMic"
+"name": "Phonak RemoteControl",
+"official": null
 },
 {
 "id": 133,
-"m": "Starkey",
+"m": "Phonak",
 "plat": "Accessory",
 "year": null,
 "disc": null,
 "dateOk": true,
 "kind": "acc",
 "conf": "high",
-"note": "Starkey digital wireless accessory.",
+"note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Starkey TV Streamer"
+"name": "Phonak TVLink II",
+"official": null
 },
 {
 "id": 134,
-"m": "Starkey",
+"m": "Phonak",
 "plat": "Accessory",
 "year": null,
 "disc": null,
 "dateOk": true,
 "kind": "acc",
 "conf": "high",
-"note": "Starkey digital wireless accessory.",
+"note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Starkey Remote Microphone+"
+"name": "Phonak ComPilot II",
+"official": null
 },
 {
 "id": 135,
-"m": "Starkey",
+"m": "Phonak",
 "plat": "Accessory",
 "year": null,
 "disc": null,
 "dateOk": true,
 "kind": "acc",
 "conf": "high",
-"note": "Starkey digital wireless accessory.",
+"note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Starkey Table Microphone"
+"name": "Phonak ComPilot Air II",
+"official": null
 },
 {
 "id": 136,
-"m": "Starkey",
+"m": "Phonak",
 "plat": "Accessory",
 "year": null,
 "disc": null,
 "dateOk": true,
 "kind": "acc",
 "conf": "high",
-"note": "Starkey digital wireless accessory.",
+"note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Starkey Mini Remote Microphone"
+"name": "Phonak RemoteMic",
+"official": null
 },
 {
 "id": 137,
@@ -1791,9 +2000,13 @@
 "dateOk": true,
 "kind": "acc",
 "conf": "high",
-"note": "Starkey digital wireless accessory.",
+"note": "Starkey accessory.",
 "repair": true,
-"name": "Starkey Remote"
+"name": "StarLink Remote Control 1.0",
+"official": {
+"end": "2026-10-30",
+"src": "Starkey UK repair list (Dec 2026): no longer supported from 30 October 2026."
+}
 },
 {
 "id": 138,
@@ -1806,7 +2019,8 @@
 "conf": "high",
 "note": "Starkey digital wireless accessory.",
 "repair": true,
-"name": "SurfLink Media 2"
+"name": "Starkey TV Streamer",
+"official": null
 },
 {
 "id": 139,
@@ -1819,7 +2033,8 @@
 "conf": "high",
 "note": "Starkey digital wireless accessory.",
 "repair": true,
-"name": "SurfLink Mobile 2"
+"name": "Starkey Remote Microphone+",
+"official": null
 },
 {
 "id": 140,
@@ -1832,7 +2047,78 @@
 "conf": "high",
 "note": "Starkey digital wireless accessory.",
 "repair": true,
-"name": "SurfLink Remote Microphone 2"
+"name": "Starkey Table Microphone",
+"official": null
+},
+{
+"id": 141,
+"m": "Starkey",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Starkey digital wireless accessory.",
+"repair": true,
+"name": "Starkey Mini Remote Microphone",
+"official": null
+},
+{
+"id": 142,
+"m": "Starkey",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Starkey digital wireless accessory.",
+"repair": true,
+"name": "Starkey Remote",
+"official": null
+},
+{
+"id": 143,
+"m": "Starkey",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Starkey digital wireless accessory.",
+"repair": true,
+"name": "SurfLink Media 2",
+"official": null
+},
+{
+"id": 144,
+"m": "Starkey",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Starkey digital wireless accessory.",
+"repair": true,
+"name": "SurfLink Mobile 2",
+"official": null
+},
+{
+"id": 145,
+"m": "Starkey",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Starkey digital wireless accessory.",
+"repair": true,
+"name": "SurfLink Remote Microphone 2",
+"official": null
 }
 ],
 "models": [
@@ -10555,902 +10841,944 @@
 0
 ],
 [
-"NovaS. Elite Pro",
+"Axio",
 101,
+"standard",
+0
+],
+[
+"Magnum Ear ITE",
+102,
+"standard",
+1
+],
+[
+"SoundGear Platinum",
+103,
+"standard",
+0
+],
+[
+"SoundGear Sport",
+103,
+"standard",
+0
+],
+[
+"SoundGear Pro Tect",
+103,
+"standard",
+0
+],
+[
+"Easy Fit Stock CIC",
+104,
+"standard",
+1
+],
+[
+"NovaS. Elite Pro",
+105,
 "premium",
 0
 ],
 [
 "NovaS. Elite 80",
-101,
+105,
 "advanced",
 0
 ],
 [
 "NovaS. Elite 70",
-101,
+105,
 "standard",
 0
 ],
 [
 "NovaS. Elite 60",
-101,
+105,
 "essential",
 0
 ],
 [
 "NovaS. Elite 50",
-101,
+105,
 "essential",
 0
 ],
 [
 "NovaS. Power Pro",
-102,
+106,
 "premium",
 0
 ],
 [
 "NovaS. Power 80",
-102,
+106,
 "advanced",
 0
 ],
 [
 "NovaS. Power 70",
-102,
+106,
 "standard",
 0
 ],
 [
 "NovaS. Power 60",
-102,
+106,
 "essential",
 0
 ],
 [
 "NovaS. Power 50",
-102,
+106,
 "essential",
 0
 ],
 [
 "AudioNova T90",
-103,
+107,
 "premium",
 0
 ],
 [
 "AudioNova T90 Custom 13",
-103,
+107,
 "premium",
 1
 ],
 [
 "AudioNova T90 Custom 312",
-103,
+107,
 "premium",
 1
 ],
 [
 "AudioNova T90 Custom 10 NW",
-103,
+107,
 "premium",
 1
 ],
 [
 "AudioNova T70",
-103,
+107,
 "advanced",
 0
 ],
 [
 "AudioNova T70 Custom 13",
-103,
+107,
 "advanced",
 1
 ],
 [
 "AudioNova T70 Custom 312",
-103,
+107,
 "advanced",
 1
 ],
 [
 "AudioNova T70 Custom 10 NW",
-103,
+107,
 "advanced",
 1
 ],
 [
 "AudioNova T50",
-103,
+107,
 "standard",
 0
 ],
 [
 "AudioNova T50 Custom 13",
-103,
+107,
 "standard",
 1
 ],
 [
 "AudioNova T50 Custom 312",
-103,
+107,
 "standard",
 1
 ],
 [
 "AudioNova T50 Custom 10 NW",
-103,
+107,
 "standard",
 1
 ],
 [
 "AudioNova T30",
-103,
+107,
 "essential",
 0
 ],
 [
 "AudioNova T30 Custom 13",
-103,
+107,
 "essential",
 1
 ],
 [
 "AudioNova T30 Custom 312",
-103,
+107,
 "essential",
 1
 ],
 [
 "AudioNova T30 Custom 10 NW",
-103,
+107,
 "essential",
 1
 ],
 [
 "AN Basic+",
-104,
+108,
 "standard",
 0
 ],
 [
 "AudioNova D90",
-105,
+109,
 "premium",
 0
 ],
 [
 "AudioNova D90 Custom 13",
-105,
+109,
 "premium",
 1
 ],
 [
 "AudioNova D90 Custom 312",
-105,
+109,
 "premium",
 1
 ],
 [
 "AudioNova D90 Custom 10 NW",
-105,
+109,
 "premium",
 1
 ],
 [
 "AudioNova D70",
-105,
+109,
 "advanced",
 0
 ],
 [
 "AudioNova D70 Custom 13",
-105,
+109,
 "advanced",
 1
 ],
 [
 "AudioNova D70 Custom 312",
-105,
+109,
 "advanced",
 1
 ],
 [
 "AudioNova D70 Custom 10 NW",
-105,
+109,
 "advanced",
 1
 ],
 [
 "AudioNova D50",
-105,
-"standard",
-0
-],
-[
-"AudioNova D50 Custom 13",
-105,
-"standard",
-1
-],
-[
-"AudioNova D50 Custom 312",
-105,
-"standard",
-1
-],
-[
-"AudioNova D50 Custom 10 NW",
-105,
-"standard",
-1
-],
-[
-"AudioNova D30",
-105,
-"essential",
-0
-],
-[
-"AudioNova D30 Custom 13",
-105,
-"essential",
-1
-],
-[
-"AudioNova D30 Custom 312",
-105,
-"essential",
-1
-],
-[
-"AudioNova D30 Custom 10 NW",
-105,
-"essential",
-1
-],
-[
-"AudioNova DX90",
-106,
-"premium",
-0
-],
-[
-"AudioNova DX90 Custom 13",
-106,
-"premium",
-1
-],
-[
-"AudioNova DX90 Custom 312",
-106,
-"premium",
-1
-],
-[
-"AudioNova DX90 Custom 10 NW",
-106,
-"premium",
-1
-],
-[
-"AudioNova DX70",
-106,
-"advanced",
-0
-],
-[
-"AudioNova DX70 Custom 13",
-106,
-"advanced",
-1
-],
-[
-"AudioNova DX70 Custom 312",
-106,
-"advanced",
-1
-],
-[
-"AudioNova DX70 Custom 10 NW",
-106,
-"advanced",
-1
-],
-[
-"AudioNova DX50",
-106,
-"standard",
-0
-],
-[
-"AudioNova DX50 Custom 13",
-106,
-"standard",
-1
-],
-[
-"AudioNova DX50 Custom 312",
-106,
-"standard",
-1
-],
-[
-"AudioNova DX50 Custom 10 NW",
-106,
-"standard",
-1
-],
-[
-"AudioNova DX30",
-106,
-"essential",
-0
-],
-[
-"AudioNova DX30 Custom 13",
-106,
-"essential",
-1
-],
-[
-"AudioNova DX30 Custom 312",
-106,
-"essential",
-1
-],
-[
-"AudioNova DX30 Custom 10 NW",
-106,
-"essential",
-1
-],
-[
-"AudioNova B9",
-107,
-"premium",
-0
-],
-[
-"AudioNova B9 Custom 13",
-107,
-"premium",
-1
-],
-[
-"AudioNova B9 Custom 312",
-107,
-"premium",
-1
-],
-[
-"AudioNova B9 Custom 10 NW",
-107,
-"premium",
-1
-],
-[
-"AudioNova B7",
-107,
-"advanced",
-0
-],
-[
-"AudioNova B7 Custom 13",
-107,
-"advanced",
-1
-],
-[
-"AudioNova B7 Custom 312",
-107,
-"advanced",
-1
-],
-[
-"AudioNova B7 Custom 10 NW",
-107,
-"advanced",
-1
-],
-[
-"AudioNova B5",
-107,
-"standard",
-0
-],
-[
-"AudioNova B5 Custom 13",
-107,
-"standard",
-1
-],
-[
-"AudioNova B5 Custom 312",
-107,
-"standard",
-1
-],
-[
-"AudioNova B5 Custom 10 NW",
-107,
-"standard",
-1
-],
-[
-"AudioNova B3",
-107,
-"essential",
-0
-],
-[
-"AudioNova B3 Custom 13",
-107,
-"essential",
-1
-],
-[
-"AudioNova B3 Custom 312",
-107,
-"essential",
-1
-],
-[
-"AudioNova B3 Custom 10 NW",
-107,
-"essential",
-1
-],
-[
-"AudioNova B1",
-107,
-"essential",
-0
-],
-[
-"AudioNova B1 Custom 13",
-107,
-"essential",
-1
-],
-[
-"AudioNova B1 Custom 312",
-107,
-"essential",
-1
-],
-[
-"AudioNova B1 Custom 10 NW",
-107,
-"essential",
-1
-],
-[
-"AudioNova V9",
-108,
-"premium",
-0
-],
-[
-"AudioNova V9 Custom 13",
-108,
-"premium",
-1
-],
-[
-"AudioNova V9 Custom 312",
-108,
-"premium",
-1
-],
-[
-"AudioNova V9 Custom 10 NW",
-108,
-"premium",
-1
-],
-[
-"AudioNova V7",
-108,
-"advanced",
-0
-],
-[
-"AudioNova V7 Custom 13",
-108,
-"advanced",
-1
-],
-[
-"AudioNova V7 Custom 312",
-108,
-"advanced",
-1
-],
-[
-"AudioNova V7 Custom 10 NW",
-108,
-"advanced",
-1
-],
-[
-"AudioNova V5",
-108,
-"standard",
-0
-],
-[
-"AudioNova V5 Custom 13",
-108,
-"standard",
-1
-],
-[
-"AudioNova V5 Custom 312",
-108,
-"standard",
-1
-],
-[
-"AudioNova V5 Custom 10 NW",
-108,
-"standard",
-1
-],
-[
-"AudioNova V3",
-108,
-"essential",
-0
-],
-[
-"AudioNova V3 Custom 13",
-108,
-"essential",
-1
-],
-[
-"AudioNova V3 Custom 312",
-108,
-"essential",
-1
-],
-[
-"AudioNova V3 Custom 10 NW",
-108,
-"essential",
-1
-],
-[
-"AudioNova V1",
-108,
-"essential",
-0
-],
-[
-"AudioNova V1 Custom 13",
-108,
-"essential",
-1
-],
-[
-"AudioNova V1 Custom 312",
-108,
-"essential",
-1
-],
-[
-"AudioNova V1 Custom 10 NW",
-108,
-"essential",
-1
-],
-[
-"AudioNova A",
 109,
 "standard",
 0
 ],
 [
-"AudioNova S9",
+"AudioNova D50 Custom 13",
+109,
+"standard",
+1
+],
+[
+"AudioNova D50 Custom 312",
+109,
+"standard",
+1
+],
+[
+"AudioNova D50 Custom 10 NW",
+109,
+"standard",
+1
+],
+[
+"AudioNova D30",
+109,
+"essential",
+0
+],
+[
+"AudioNova D30 Custom 13",
+109,
+"essential",
+1
+],
+[
+"AudioNova D30 Custom 312",
+109,
+"essential",
+1
+],
+[
+"AudioNova D30 Custom 10 NW",
+109,
+"essential",
+1
+],
+[
+"AudioNova DX90",
 110,
 "premium",
 0
 ],
 [
-"AudioNova S9 Custom 13",
+"AudioNova DX90 Custom 13",
 110,
 "premium",
 1
 ],
 [
-"AudioNova S9 Custom 312",
+"AudioNova DX90 Custom 312",
 110,
 "premium",
 1
 ],
 [
-"AudioNova S9 Custom 10 NW",
+"AudioNova DX90 Custom 10 NW",
 110,
 "premium",
 1
 ],
 [
-"AudioNova S7",
+"AudioNova DX70",
 110,
 "advanced",
 0
 ],
 [
-"AudioNova S7 Custom 13",
+"AudioNova DX70 Custom 13",
 110,
 "advanced",
 1
 ],
 [
-"AudioNova S7 Custom 312",
+"AudioNova DX70 Custom 312",
 110,
 "advanced",
 1
 ],
 [
-"AudioNova S7 Custom 10 NW",
+"AudioNova DX70 Custom 10 NW",
 110,
 "advanced",
 1
 ],
 [
-"AudioNova S5",
+"AudioNova DX50",
 110,
 "standard",
 0
 ],
 [
-"AudioNova S5 Custom 13",
+"AudioNova DX50 Custom 13",
 110,
 "standard",
 1
 ],
 [
-"AudioNova S5 Custom 312",
+"AudioNova DX50 Custom 312",
 110,
 "standard",
 1
 ],
 [
-"AudioNova S5 Custom 10 NW",
+"AudioNova DX50 Custom 10 NW",
 110,
 "standard",
 1
 ],
 [
-"AudioNova S3",
+"AudioNova DX30",
 110,
 "essential",
 0
 ],
 [
-"AudioNova S3 Custom 13",
+"AudioNova DX30 Custom 13",
 110,
 "essential",
 1
 ],
 [
-"AudioNova S3 Custom 312",
+"AudioNova DX30 Custom 312",
 110,
 "essential",
 1
 ],
 [
-"AudioNova S3 Custom 10 NW",
+"AudioNova DX30 Custom 10 NW",
 110,
 "essential",
 1
 ],
 [
-"AudioNova S1",
-110,
-"essential",
+"AudioNova B9",
+111,
+"premium",
 0
 ],
 [
-"AudioNova S1 Custom 13",
-110,
-"essential",
+"AudioNova B9 Custom 13",
+111,
+"premium",
 1
 ],
 [
-"AudioNova S1 Custom 312",
-110,
-"essential",
+"AudioNova B9 Custom 312",
+111,
+"premium",
 1
 ],
 [
-"AudioNova S1 Custom 10 NW",
-110,
-"essential",
+"AudioNova B9 Custom 10 NW",
+111,
+"premium",
 1
 ],
 [
-"Phonak TV Connector",
+"AudioNova B7",
+111,
+"advanced",
+0
+],
+[
+"AudioNova B7 Custom 13",
+111,
+"advanced",
+1
+],
+[
+"AudioNova B7 Custom 312",
+111,
+"advanced",
+1
+],
+[
+"AudioNova B7 Custom 10 NW",
+111,
+"advanced",
+1
+],
+[
+"AudioNova B5",
 111,
 "standard",
 0
 ],
 [
-"Phonak PartnerMic",
+"AudioNova B5 Custom 13",
+111,
+"standard",
+1
+],
+[
+"AudioNova B5 Custom 312",
+111,
+"standard",
+1
+],
+[
+"AudioNova B5 Custom 10 NW",
+111,
+"standard",
+1
+],
+[
+"AudioNova B3",
+111,
+"essential",
+0
+],
+[
+"AudioNova B3 Custom 13",
+111,
+"essential",
+1
+],
+[
+"AudioNova B3 Custom 312",
+111,
+"essential",
+1
+],
+[
+"AudioNova B3 Custom 10 NW",
+111,
+"essential",
+1
+],
+[
+"AudioNova B1",
+111,
+"essential",
+0
+],
+[
+"AudioNova B1 Custom 13",
+111,
+"essential",
+1
+],
+[
+"AudioNova B1 Custom 312",
+111,
+"essential",
+1
+],
+[
+"AudioNova B1 Custom 10 NW",
+111,
+"essential",
+1
+],
+[
+"AudioNova V9",
+112,
+"premium",
+0
+],
+[
+"AudioNova V9 Custom 13",
+112,
+"premium",
+1
+],
+[
+"AudioNova V9 Custom 312",
+112,
+"premium",
+1
+],
+[
+"AudioNova V9 Custom 10 NW",
+112,
+"premium",
+1
+],
+[
+"AudioNova V7",
+112,
+"advanced",
+0
+],
+[
+"AudioNova V7 Custom 13",
+112,
+"advanced",
+1
+],
+[
+"AudioNova V7 Custom 312",
+112,
+"advanced",
+1
+],
+[
+"AudioNova V7 Custom 10 NW",
+112,
+"advanced",
+1
+],
+[
+"AudioNova V5",
 112,
 "standard",
 0
 ],
 [
-"Roger On",
+"AudioNova V5 Custom 13",
+112,
+"standard",
+1
+],
+[
+"AudioNova V5 Custom 312",
+112,
+"standard",
+1
+],
+[
+"AudioNova V5 Custom 10 NW",
+112,
+"standard",
+1
+],
+[
+"AudioNova V3",
+112,
+"essential",
+0
+],
+[
+"AudioNova V3 Custom 13",
+112,
+"essential",
+1
+],
+[
+"AudioNova V3 Custom 312",
+112,
+"essential",
+1
+],
+[
+"AudioNova V3 Custom 10 NW",
+112,
+"essential",
+1
+],
+[
+"AudioNova V1",
+112,
+"essential",
+0
+],
+[
+"AudioNova V1 Custom 13",
+112,
+"essential",
+1
+],
+[
+"AudioNova V1 Custom 312",
+112,
+"essential",
+1
+],
+[
+"AudioNova V1 Custom 10 NW",
+112,
+"essential",
+1
+],
+[
+"AudioNova A",
 113,
 "standard",
 0
 ],
 [
-"Roger On iN",
+"AudioNova S9",
+114,
+"premium",
+0
+],
+[
+"AudioNova S9 Custom 13",
+114,
+"premium",
+1
+],
+[
+"AudioNova S9 Custom 312",
+114,
+"premium",
+1
+],
+[
+"AudioNova S9 Custom 10 NW",
+114,
+"premium",
+1
+],
+[
+"AudioNova S7",
+114,
+"advanced",
+0
+],
+[
+"AudioNova S7 Custom 13",
+114,
+"advanced",
+1
+],
+[
+"AudioNova S7 Custom 312",
+114,
+"advanced",
+1
+],
+[
+"AudioNova S7 Custom 10 NW",
+114,
+"advanced",
+1
+],
+[
+"AudioNova S5",
 114,
 "standard",
 0
 ],
 [
-"Roger Select",
+"AudioNova S5 Custom 13",
+114,
+"standard",
+1
+],
+[
+"AudioNova S5 Custom 312",
+114,
+"standard",
+1
+],
+[
+"AudioNova S5 Custom 10 NW",
+114,
+"standard",
+1
+],
+[
+"AudioNova S3",
+114,
+"essential",
+0
+],
+[
+"AudioNova S3 Custom 13",
+114,
+"essential",
+1
+],
+[
+"AudioNova S3 Custom 312",
+114,
+"essential",
+1
+],
+[
+"AudioNova S3 Custom 10 NW",
+114,
+"essential",
+1
+],
+[
+"AudioNova S1",
+114,
+"essential",
+0
+],
+[
+"AudioNova S1 Custom 13",
+114,
+"essential",
+1
+],
+[
+"AudioNova S1 Custom 312",
+114,
+"essential",
+1
+],
+[
+"AudioNova S1 Custom 10 NW",
+114,
+"essential",
+1
+],
+[
+"Phonak TV Connector",
 115,
 "standard",
 0
 ],
 [
-"Roger Select iN",
+"Phonak PartnerMic",
 116,
 "standard",
 0
 ],
 [
-"Roger Pen",
+"Roger On",
 117,
 "standard",
 0
 ],
 [
-"Roger Pen iN",
+"Roger On iN",
 118,
 "standard",
 0
 ],
 [
-"Roger Clip-On Mic",
+"Roger Select",
 119,
 "standard",
 0
 ],
 [
-"Roger Table Mic II",
+"Roger Select iN",
 120,
 "standard",
 0
 ],
 [
-"Roger NeckLoop",
+"Roger Pen",
 121,
 "standard",
 0
 ],
 [
-"Roger Focus II",
+"Roger Pen iN",
 122,
 "standard",
 0
 ],
 [
-"Roger Touchscreen Mic",
+"Roger Clip-On Mic",
 123,
 "standard",
 0
 ],
 [
-"Roger EasyPen",
+"Roger Table Mic II",
 124,
 "standard",
 0
 ],
 [
-"Roger MyLink",
+"Roger NeckLoop",
 125,
 "standard",
 0
 ],
 [
-"Roger X receiver",
+"Roger Focus II",
 126,
 "standard",
 0
 ],
 [
-"Roger 21 receiver",
+"Roger Touchscreen Mic",
 127,
 "standard",
 0
 ],
 [
-"Phonak RemoteControl",
+"Roger EasyPen",
 128,
 "standard",
 0
 ],
 [
-"Phonak TVLink II",
+"Roger MyLink",
 129,
 "standard",
 0
 ],
 [
-"Phonak ComPilot II",
+"Roger X receiver",
 130,
 "standard",
 0
 ],
 [
-"Phonak ComPilot Air II",
+"Roger 21 receiver",
 131,
 "standard",
 0
 ],
 [
-"Phonak RemoteMic",
+"Phonak RemoteControl",
 132,
 "standard",
 0
 ],
 [
-"Starkey TV Streamer",
+"Phonak TVLink II",
 133,
 "standard",
 0
 ],
 [
-"Starkey Remote Microphone+",
+"Phonak ComPilot II",
 134,
 "standard",
 0
 ],
 [
-"Starkey Table Microphone",
+"Phonak ComPilot Air II",
 135,
 "standard",
 0
 ],
 [
-"Starkey Mini Remote Microphone",
+"Phonak RemoteMic",
 136,
 "standard",
 0
 ],
 [
-"Starkey Remote",
+"StarLink Remote Control 1.0",
 137,
 "standard",
 0
 ],
 [
-"SurfLink Media 2",
+"Starkey TV Streamer",
 138,
 "standard",
 0
 ],
 [
-"SurfLink Mobile 2",
+"Starkey Remote Microphone+",
 139,
 "standard",
 0
 ],
 [
-"SurfLink Remote Microphone 2",
+"Starkey Table Microphone",
 140,
+"standard",
+0
+],
+[
+"Starkey Mini Remote Microphone",
+141,
+"standard",
+0
+],
+[
+"Starkey Remote",
+142,
+"standard",
+0
+],
+[
+"SurfLink Media 2",
+143,
+"standard",
+0
+],
+[
+"SurfLink Mobile 2",
+144,
+"standard",
+0
+],
+[
+"SurfLink Remote Microphone 2",
+145,
 "standard",
 0
 ]
