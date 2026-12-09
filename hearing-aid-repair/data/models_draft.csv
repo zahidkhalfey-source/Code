@@ -1,12 +1,12 @@
 manufacturer,platform,launch_year,model_family,styles_or_variants,confidence,notes
-Phonak,Spice,2010,Ambra,"micro/BTE/RIC",medium,
-Phonak,Spice,2010,Solana,"BTE/RIC",medium,
-Phonak,Spice,2010,Cassia,"BTE/RIC",medium,
+Phonak,Core,2009,Exélia Art / Versata Art,"BTE/RIC",medium,pre-2010 but common in field
+Phonak,Spice,2010,Ambra,"micro/BTE/RIC/custom",high,Spice platform launched 2010 (Phonak brochure)
+Phonak,Spice,2010,Solana,"BTE/RIC/custom",high,mid-range
+Phonak,Spice,2010,Cassia,"BTE/RIC/custom",high,entry
 Phonak,Spice,2010,Certena,"BTE/RIC",medium,
 Phonak,Spice,2010,Naída S,"IX/V/III; SP/UP",medium,
-Phonak,Spice,2010,Audéo S,"Smart IX/V/III",medium,
-Phonak,Core,2009,Exélia Art,"BTE/RIC",medium,still in use in 2010
-Phonak,Spice+,2011,Bolero / Audéo S Smart / Nano,"Spice+ updates",low,verify exact names
+Phonak,Spice,2010,Audéo S / Audéo S Smart,"IX/V/III",medium,exact year unverified
+Phonak,Spice+,2011,Spice+ refresh of Ambra/Solana/Cassia/Audéo S,,low,check against Boots/Phonak UK repair list
 Phonak,Quest,2013,Audéo Q,"90/70/50/30; Q-10 Q-312 Q-13",high,
 Phonak,Quest,2013,Bolero Q,"90/70/50/30",high,
 Phonak,Quest,2013,Naída Q,"SP/UP",high,
@@ -33,15 +33,20 @@ Phonak,Paradise,2021,Naída P,,high,
 Phonak,Paradise,2021,Virto P,"incl. Virto P-Black",high,
 Phonak,Paradise,2021,Phonak Slim,,high,
 Phonak,Lumity,2022,Audéo L,"L-R L-RT L-312; Audéo L Life",high,
-Phonak,Lumity,2023,Naída L,,medium,
+Phonak,Lumity,2023,Naída L,,high,Aug 2023; no Naída Infinio confirmed
 Phonak,Lumity,2022,Sky L,,medium,
-Phonak,Infinio,2024,Audéo Infinio,"incl. Audéo Sphere Infinio (DNN chip)",high,
-Phonak,Infinio,2025,Virto R Infinio / Naída Infinio / Infinio Ultra,,low,verify 2025 releases
+Phonak,Lumity,2022,CROS L,,medium,
+Phonak,Infinio,2024,Audéo Infinio,"I90/I70/I50/I30; R; Audéo Sphere Infinio",high,
+Phonak,Infinio,2025,Virto R Infinio,"rechargeable custom ITE",high,announced 12 Aug 2025
+Phonak,Infinio,2025,Infinio Ultra R / Infinio Ultra Sphere,"RIC",high,orderable 22 Oct 2025; firmware upgrade from Infinio via Target 11.1
+Phonak,Infinio,2026,Virto Titanium Infinio / Virto 10 NW O Infinio,"custom",low,single source; verify
+Phonak,EON,2026,Audéo EON Sphere / Audéo EON R / CROS EON R,"RIC rechargeable",high,launched 24 Aug 2026; HYPERSONIC chip
 Phonak,Lyric,2010,Lyric (extended wear),"Lyric 2/3/4",medium,subscription model; repair rules differ
-Starkey,S Series,2009,S Series iQ,"BTE/RIC/custom",medium,
-Starkey,Wi Series,2011,Wi Series,"900 MHz wireless",medium,
-Starkey,X Series,2012,X Series / Xino,"RIC; 3 Series",medium,verify years
-Starkey,3 Series,2013,3 Series,,medium,
+Starkey,S Series,2009,S Series iQ,"BTE/RIC/custom",medium,pre-2010 but in field
+Starkey,Wi Series,2010,Wi Series,"900 MHz wireless; customs 2012",medium,2010 from Starkey timeline (garbled)
+Starkey,X Series,2011,X Series / Xino,"Xino = 10A RIC; Xino Tinnitus Jan 2013",high,Starkey timeline
+Starkey,AMP,2011,AMP,"invisible entry device",medium,
+Starkey,3 Series,2013,3 Series,"custom (Jun 2013); Power Plus BTE 2014",high,
 Starkey,Halo,2014,Halo,"Made for iPhone",high,
 Starkey,Z Series,2014,Z Series,"incl. SoundLens (IIC)",high,
 Starkey,Muse,2016,Muse,"incl. SoundLens Synergy",high,
@@ -53,12 +58,13 @@ Starkey,Livio Edge AI,2020,Livio Edge AI,,high,
 Starkey,Evolv AI,2021,Evolv AI,,high,
 Starkey,Genesis AI,2023,Genesis AI,,high,
 Starkey,Edge AI,2024,Edge AI,,high,
-Starkey,Omega AI,2025,Omega AI,,medium,
-Widex,Passion,2008,Passion,"receiver-in-ear",medium,pre-2010 but in field in 2010
+Starkey,Omega AI,2025,Omega AI,"RIC/custom; DNN 360; G4 processor",high,Oct 2025
+Starkey,Omega AI+,2026,Omega AI+,"RIC/custom incl. smallest customs; Auracast",high,1 Oct 2026
+Widex,Passion,2008,Passion,"receiver-in-ear",medium,pre-2010 but in field
 Widex,Mind,2009,Mind 440/330/220,,medium,
-Widex,Clear,2010,Clear 440/330/220,"C-FS C-XP etc.",high,
-Widex,Super,2011,Super 440/330/220,"power BTE",medium,
-Widex,Daily,2012,Daily,"entry",low,
+Widex,Clear,2010,Clear 440/330/220 / Fusion,"WidexLink wireless",high,UK & Ireland launch Oct 2010
+Widex,Super,2012,Super 440/330/220,"power BTE",high,
+Widex,Daily,2012,Daily,"entry",low,verify
 Widex,Dream,2013,Dream 440/330/220/110,,high,
 Widex,Unique,2015,Unique,,high,
 Widex,Beyond,2017,Beyond,"Made for iPhone",high,
@@ -66,16 +72,22 @@ Widex,Evoke,2018,Evoke,,high,
 Widex,Moment,2020,Moment,,high,
 Widex,Moment Sheer,2022,Moment Sheer,,high,
 Widex,SmartRIC,2023,Moment SmartRIC,,high,
-Widex,Allure,2025,Allure,,medium,
-Unitron,Era,2010,Passport / Latitude / Shine,,low,verify
-Unitron,Element,2010,Element,,medium,
-Unitron,Quantum,2011,Quantum,,medium,
+Widex,Allure,2025,Allure,"RIC RD (Mar 2025); BTE + rechargeable ITE (Oct 2025)",high,
+Widex,Allure AI,2026,Allure AI RIC,"dual-chip AI",high,May 2026
+Unitron,Era,2009,Passport,premium,high,Jun 2009
+Unitron,Era,2009,Latitude,"advanced-essential",high,Oct 2009
+Unitron,Era,2010,Indigo / Shine,,low,verify
+Unitron,Quantum,2011,Quantum / Moxi,,high,Jun 2011
 Unitron,Quantum 2,2013,Quantum 2 / Moxi Kiss,,medium,
 Unitron,North,2015,Moxi Fit / Moxi Now / Moxi Dura / Stride / Insera / Max,,high,
 Unitron,Tempus,2018,Moxi All / Stride / Insera,,high,
 Unitron,Discover,2019,Moxi Jump R / Stride P / Insera,,high,
+Unitron,Discover,2020,Shine Rev+,basic,high,Mar 2020
 Unitron,Blu,2020,Moxi Blu / Stride P Dura / Insera,,high,
-Unitron,Vivante,2023,Moxi V-R / Moxi V-RT / Stride V / Insera,,high,
-Unitron,(2025 platform),2025,TBC,,low,needs research
-Coselgi,TBC,,TBC,,low,Belgian brand within WS Audiology group; needs research
-AudioNova,TBC,,TBC,,low,AudioNova is a Sonova retail chain - may sell own-label aids; needs research
+Unitron,Vivante,2023,Moxi V-R / Moxi V-RT / Moxi V-RS / Stride V / Insera,,high,
+Unitron,Vivante,2024,Stride V-M / Stride V-SP / Stride V-UP,BTE,high,Oct 2024
+Unitron,Ativo,2024,Ativo,"lower-cost line; not US",high,Oct 2024
+Unitron,Smile,2025,Moxi S-R,"RIC rechargeable; ERA chip",high,May 2025
+Coselgi,(Widex rebrand),,TBC,,low,awaiting list from Coselgi software
+AudioNova,(Phonak sister brand),,N range,,low,awaiting list
+AudioNova,(Phonak sister brand),,S range,,low,awaiting list
