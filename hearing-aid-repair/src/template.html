@@ -72,7 +72,7 @@
     <p class="small muted">Premium is the top level (e.g. 90 / 2400 / 440 / 9), Essential the lowest.</p>
     <div style="overflow:auto"><table id="priceTable"></table></div>
     <h3 style="font-size:1rem">Add models (e.g. Coselgi, AudioNova)</h3>
-    <p class="small muted">Paste CSV lines: <code>manufacturer,model,launch_year,discontinued_year,level</code> (level = premium/advanced/standard/essential; discontinued year may be blank).</p>
+    <p class="small muted">Paste CSV lines: <code>manufacturer,model,launch_year,discontinued_year,level,custom</code> (level = premium/advanced/standard/essential; discontinued year may be blank; custom = yes for in-the-ear custom aids).</p>
     <textarea id="extraCsv" rows="5" placeholder="AudioNova,AudioNova N1-R,2023,,premium"></textarea>
     <p><button class="primary" id="saveSettings">Save settings</button>
        <button id="exportSettings">Export</button>
@@ -96,12 +96,18 @@ const $ = s => document.querySelector(s);
 function defaults(){
   const mfrs = [...new Set(DATA.families.map(f=>f.m)), "Coselgi", "AudioNova"];
   const s = {mfr:{}, overrides:{}, extraCsv:""};
-  for (const m of mfrs) s.mfr[m] = {support:5, warranty:"", prices:Object.fromEntries(BANDS.map(b=>[b,{inW:"",outW:""}]))};
+  // Boots UK policy: 4-year warranty (no charge), £149 per aid out of warranty,
+  // £150 reshell for custom aids cracked/damaged by the customer.
+  for (const m of mfrs) s.mfr[m] = {support:5, warranty:4, reshell:150, prices:Object.fromEntries(BANDS.map(b=>[b,{inW:0,outW:149}]))};
   return s;
 }
 function load(){
   const d = defaults();
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { for (const m in s.mfr) d.mfr[m] = s.mfr[m]; d.overrides = s.overrides||{}; d.extraCsv = s.extraCsv||""; } } catch(e){}
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) {
+    for (const m in s.mfr) { const sm = s.mfr[m], dm = d.mfr[m] || (d.mfr[m] = defaults().mfr.Phonak);
+      for (const k of ["support","warranty","reshell"]) if (sm[k] !== "" && sm[k] != null) dm[k] = sm[k];
+      for (const b of BANDS) for (const k of ["inW","outW"]) { const v = sm.prices?.[b]?.[k]; if (v !== "" && v != null) dm.prices[b][k] = v; } }
+    d.overrides = s.overrides||{}; d.extraCsv = s.extraCsv||""; } } catch(e){}
   return d;
 }
 let S = load();
@@ -112,16 +118,16 @@ const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replac
 const squash = s => norm(s).replace(/ /g,"");
 let MODELS = [];
 function buildIndex(){
-  MODELS = DATA.models.map(([name,fid,band]) => {
+  MODELS = DATA.models.map(([name,fid,band,custom]) => {
     const f = DATA.families[fid];
-    return {name, band, f, key: norm(f.m+" "+name), sq: squash(name)};
+    return {name, band, custom:!!custom, f, key: norm(f.m+" "+name), sq: squash(name)};
   });
   let extraId = 10000;
   for (const line of (S.extraCsv||"").split(/\r?\n/)) {
-    const [m,name,year,disc,band] = line.split(",").map(x=>(x||"").trim());
+    const [m,name,year,disc,band,cust] = line.split(",").map(x=>(x||"").trim());
     if (!m || !name) continue;
     const f = {id:"x"+(extraId++), m, plat:"(added)", year:+year||null, disc:+disc||null, conf:"user", note:"Added in Settings.", repair:true, name};
-    MODELS.push({name, band:BANDS.includes(band)?band:"standard", f, key:norm(m+" "+name), sq:squash(name)});
+    MODELS.push({name, band:BANDS.includes(band)?band:"standard", custom:/^(y|yes|custom|1|true)$/i.test(cust), f, key:norm(m+" "+name), sq:squash(name)});
   }
   $("#count").textContent = `${MODELS.length.toLocaleString()} models from ${new Set(MODELS.map(x=>x.f.m)).size} manufacturers, 2009 to date.`;
 }
@@ -178,7 +184,7 @@ function assess(x){
   if (monthsLeft <= 12) return {cls:"warn", text:"Repairable — support ending soon", end:endTxt, how};
   return {cls:"ok", text:"Repairable", end:endTxt, how};
 }
-const money = v => v===""||v==null ? null : "£"+Number(v).toFixed(2).replace(/\.00$/,"");
+const money = v => v===""||v==null ? null : (+v===0 ? "No charge" : "£"+Number(v).toFixed(2).replace(/\.00$/,""));
 
 function showResult(){
   const x = current; if (!x) return;
@@ -197,6 +203,7 @@ function showResult(){
       <dt>Superseded</dt><dd>${f.disc || "Not yet"}</dd>
       <dt>Repairs until</dt><dd>${a.end || "—"} <span class="muted small">${esc(a.how||"")}</span></dd>
       <dt>Technology level</dt><dd>${BAND_LABEL[x.band]}</dd>
+      <dt>Type</dt><dd>${x.custom ? "Custom (in-the-ear)" : "Standard (behind / receiver-in-ear)"}</dd>
       <dt>Data confidence</dt><dd>${esc(f.conf)}${f.note?` · <span class="muted">${esc(f.note)}</span>`:""}</dd>
     </dl>
     ${f.repair ? `
@@ -206,7 +213,8 @@ function showResult(){
     </div>
     <div class="costs">
       <div class="cost" id="cIn"><span class="muted small">In warranty</span><b>${money(price.inW) ?? "Not set"}</b></div>
-      <div class="cost" id="cOut"><span class="muted small">Out of warranty</span><b>${money(price.outW) ?? "Not set"}</b></div>
+      <div class="cost" id="cOut"><span class="muted small">Out of warranty (per aid)</span><b>${money(price.outW) ?? "Not set"}</b></div>
+      ${x.custom ? `<div class="cost" style="grid-column:1/-1"><span class="muted small">Reshell — custom aid cracked or damaged by the customer (per aid)</span><b>${money(ms.reshell) ?? "Not set"}</b></div>` : ""}
     </div>
     <p class="hint">Prices come from Settings (${esc(f.m)}, ${BAND_LABEL[x.band]}).</p>` : ""}
     <details style="margin-top:12px"><summary>Enter official repair end date for ${esc(f.name)}</summary>
@@ -234,9 +242,10 @@ function warranty(date, ms){
 // ---- settings ----
 function renderSettings(){
   const ms = Object.keys(S.mfr);
-  $("#mfrTable").innerHTML = `<tr><th>Manufacturer</th><th>Repair support after superseded (years)</th><th>Warranty (years)</th></tr>` +
+  $("#mfrTable").innerHTML = `<tr><th>Manufacturer</th><th>Repair support after superseded (years)</th><th>Warranty (years)</th><th>Custom reshell, customer damage (£)</th></tr>` +
     ms.map(m=>`<tr><td>${esc(m)}</td><td><input type="number" min="0" step="1" data-m="${esc(m)}" data-k="support" value="${esc(S.mfr[m].support)}"></td>
-      <td><input type="number" min="0" step="0.5" data-m="${esc(m)}" data-k="warranty" value="${esc(S.mfr[m].warranty)}" placeholder="Not set"></td></tr>`).join("");
+      <td><input type="number" min="0" step="0.5" data-m="${esc(m)}" data-k="warranty" value="${esc(S.mfr[m].warranty)}" placeholder="Not set"></td>
+      <td><input type="number" min="0" step="0.01" data-m="${esc(m)}" data-k="reshell" value="${esc(S.mfr[m].reshell)}" placeholder="Not set"></td></tr>`).join("");
   $("#priceTable").innerHTML = `<tr><th>Manufacturer</th><th>Level</th><th>In warranty</th><th>Out of warranty</th></tr>` +
     ms.flatMap(m=>BANDS.map((b,i)=>`<tr><td>${i?"":esc(m)}</td><td>${BAND_LABEL[b]}</td>
       <td><input type="number" min="0" step="0.01" data-m="${esc(m)}" data-b="${b}" data-k="inW" value="${esc(S.mfr[m].prices[b].inW)}" placeholder="Not set"></td>

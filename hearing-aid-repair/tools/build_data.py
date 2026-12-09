@@ -127,6 +127,9 @@ fam("Unitron","un-ativo","Ativo",2024,"Ativo {s}",[""],["RIC","BTE"],"high","Oct
 fam("Unitron","un-prem","Smile",2025,"{s} {t}",U5,["Moxi S-R"],"high","May 2025.")
 
 # ---------------- Build ----------------
+import re
+# Custom (in-the-ear, shell-based) products: these can need a reshell.
+CUSTOM_RE = re.compile(r"Virto|\b(CIC|ITC|ITE|IIC|Custom|Insera|Nano)\b")
 BANDS = ["premium","advanced","standard","essential"]
 def successor_year(f):
     later = [g["year"] for g in F if g["line"] == f["line"] and g["m"] == f["m"] and g["year"] > f["year"]]
@@ -142,7 +145,8 @@ for i, f in enumerate(F):
         for s in f["styles"]:
             name = " ".join(f["tpl"].replace("{t}", t).replace("{s}", s).split()).strip(" -")
             band = BANDS[min(ti, 3)] if len(f["tiers"]) > 1 else "standard"
-            models.append([name, i, band])
+            custom = 1 if CUSTOM_RE.search(name) else 0
+            models.append([name, i, band, custom])
 
 # de-duplicate identical names (keep first)
 seen, uniq = set(), []
