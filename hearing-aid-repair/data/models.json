@@ -1319,7 +1319,7 @@
 "m": "AudioNova",
 "plat": "North",
 "year": 2015,
-"disc": 2018,
+"disc": 2019,
 "dateOk": false,
 "kind": "aid",
 "conf": "low",
@@ -1336,7 +1336,7 @@
 "dateOk": false,
 "kind": "aid",
 "conf": "low",
-"note": "Year inferred from sister Unitron platform; confirm. Tech levels assumed same as Elite.",
+"note": "Year inferred from sister Unitron platform; confirm. Tech levels same as Elite (confirmed by Boots).",
 "repair": true,
 "name": "NovaS. Power"
 },
@@ -1344,12 +1344,12 @@
 "id": 103,
 "m": "AudioNova",
 "plat": "Tempus",
-"year": 2018,
-"disc": 2019,
+"year": 2019,
+"disc": 2020,
 "dateOk": false,
 "kind": "aid",
 "conf": "medium",
-"note": "Year inferred from sister Unitron platform; confirm.",
+"note": "Part of Boots' original AudioNova range (2019); Tempus-based.",
 "repair": true,
 "name": "AudioNova T"
 },
@@ -1375,7 +1375,7 @@
 "dateOk": false,
 "kind": "aid",
 "conf": "medium",
-"note": "Year inferred from sister Unitron platform; confirm.",
+"note": "Part of Boots' original AudioNova range (2019); Discover-based (Unitron Discover Apr 2019).",
 "repair": true,
 "name": "AudioNova D"
 },
@@ -1388,7 +1388,7 @@
 "dateOk": false,
 "kind": "aid",
 "conf": "medium",
-"note": "Year inferred from sister Unitron platform; confirm.",
+"note": "Original Boots AudioNova range; assumed Discover Next (Unitron, Mar 2020). Confirm.",
 "repair": true,
 "name": "AudioNova DX"
 },
@@ -1401,7 +1401,7 @@
 "dateOk": false,
 "kind": "aid",
 "conf": "medium",
-"note": "Year inferred from sister Unitron platform; confirm.",
+"note": "Blu-based (Unitron Blu Apr 2021).",
 "repair": true,
 "name": "AudioNova B"
 },
@@ -10621,10 +10621,46 @@
 0
 ],
 [
+"AudioNova T90 Custom 13",
+103,
+"premium",
+1
+],
+[
+"AudioNova T90 Custom 312",
+103,
+"premium",
+1
+],
+[
+"AudioNova T90 Custom 10 NW",
+103,
+"premium",
+1
+],
+[
 "AudioNova T70",
 103,
 "advanced",
 0
+],
+[
+"AudioNova T70 Custom 13",
+103,
+"advanced",
+1
+],
+[
+"AudioNova T70 Custom 312",
+103,
+"advanced",
+1
+],
+[
+"AudioNova T70 Custom 10 NW",
+103,
+"advanced",
+1
 ],
 [
 "AudioNova T50",
@@ -10633,10 +10669,46 @@
 0
 ],
 [
+"AudioNova T50 Custom 13",
+103,
+"standard",
+1
+],
+[
+"AudioNova T50 Custom 312",
+103,
+"standard",
+1
+],
+[
+"AudioNova T50 Custom 10 NW",
+103,
+"standard",
+1
+],
+[
 "AudioNova T30",
 103,
 "essential",
 0
+],
+[
+"AudioNova T30 Custom 13",
+103,
+"essential",
+1
+],
+[
+"AudioNova T30 Custom 312",
+103,
+"essential",
+1
+],
+[
+"AudioNova T30 Custom 10 NW",
+103,
+"essential",
+1
 ],
 [
 "AN Basic+",
@@ -10651,10 +10723,46 @@
 0
 ],
 [
+"AudioNova D90 Custom 13",
+105,
+"premium",
+1
+],
+[
+"AudioNova D90 Custom 312",
+105,
+"premium",
+1
+],
+[
+"AudioNova D90 Custom 10 NW",
+105,
+"premium",
+1
+],
+[
 "AudioNova D70",
 105,
 "advanced",
 0
+],
+[
+"AudioNova D70 Custom 13",
+105,
+"advanced",
+1
+],
+[
+"AudioNova D70 Custom 312",
+105,
+"advanced",
+1
+],
+[
+"AudioNova D70 Custom 10 NW",
+105,
+"advanced",
+1
 ],
 [
 "AudioNova D50",
@@ -10663,10 +10771,46 @@
 0
 ],
 [
+"AudioNova D50 Custom 13",
+105,
+"standard",
+1
+],
+[
+"AudioNova D50 Custom 312",
+105,
+"standard",
+1
+],
+[
+"AudioNova D50 Custom 10 NW",
+105,
+"standard",
+1
+],
+[
 "AudioNova D30",
 105,
 "essential",
 0
+],
+[
+"AudioNova D30 Custom 13",
+105,
+"essential",
+1
+],
+[
+"AudioNova D30 Custom 312",
+105,
+"essential",
+1
+],
+[
+"AudioNova D30 Custom 10 NW",
+105,
+"essential",
+1
 ],
 [
 "AudioNova DX90",
@@ -10675,10 +10819,46 @@
 0
 ],
 [
+"AudioNova DX90 Custom 13",
+106,
+"premium",
+1
+],
+[
+"AudioNova DX90 Custom 312",
+106,
+"premium",
+1
+],
+[
+"AudioNova DX90 Custom 10 NW",
+106,
+"premium",
+1
+],
+[
 "AudioNova DX70",
 106,
 "advanced",
 0
+],
+[
+"AudioNova DX70 Custom 13",
+106,
+"advanced",
+1
+],
+[
+"AudioNova DX70 Custom 312",
+106,
+"advanced",
+1
+],
+[
+"AudioNova DX70 Custom 10 NW",
+106,
+"advanced",
+1
 ],
 [
 "AudioNova DX50",
@@ -10687,10 +10867,46 @@
 0
 ],
 [
+"AudioNova DX50 Custom 13",
+106,
+"standard",
+1
+],
+[
+"AudioNova DX50 Custom 312",
+106,
+"standard",
+1
+],
+[
+"AudioNova DX50 Custom 10 NW",
+106,
+"standard",
+1
+],
+[
 "AudioNova DX30",
 106,
 "essential",
 0
+],
+[
+"AudioNova DX30 Custom 13",
+106,
+"essential",
+1
+],
+[
+"AudioNova DX30 Custom 312",
+106,
+"essential",
+1
+],
+[
+"AudioNova DX30 Custom 10 NW",
+106,
+"essential",
+1
 ],
 [
 "AudioNova B9",
@@ -10699,10 +10915,46 @@
 0
 ],
 [
+"AudioNova B9 Custom 13",
+107,
+"premium",
+1
+],
+[
+"AudioNova B9 Custom 312",
+107,
+"premium",
+1
+],
+[
+"AudioNova B9 Custom 10 NW",
+107,
+"premium",
+1
+],
+[
 "AudioNova B7",
 107,
 "advanced",
 0
+],
+[
+"AudioNova B7 Custom 13",
+107,
+"advanced",
+1
+],
+[
+"AudioNova B7 Custom 312",
+107,
+"advanced",
+1
+],
+[
+"AudioNova B7 Custom 10 NW",
+107,
+"advanced",
+1
 ],
 [
 "AudioNova B5",
@@ -10711,10 +10963,46 @@
 0
 ],
 [
+"AudioNova B5 Custom 13",
+107,
+"standard",
+1
+],
+[
+"AudioNova B5 Custom 312",
+107,
+"standard",
+1
+],
+[
+"AudioNova B5 Custom 10 NW",
+107,
+"standard",
+1
+],
+[
 "AudioNova B3",
 107,
 "essential",
 0
+],
+[
+"AudioNova B3 Custom 13",
+107,
+"essential",
+1
+],
+[
+"AudioNova B3 Custom 312",
+107,
+"essential",
+1
+],
+[
+"AudioNova B3 Custom 10 NW",
+107,
+"essential",
+1
 ],
 [
 "AudioNova B1",
@@ -10723,10 +11011,46 @@
 0
 ],
 [
+"AudioNova B1 Custom 13",
+107,
+"essential",
+1
+],
+[
+"AudioNova B1 Custom 312",
+107,
+"essential",
+1
+],
+[
+"AudioNova B1 Custom 10 NW",
+107,
+"essential",
+1
+],
+[
 "AudioNova V9",
 108,
 "premium",
 0
+],
+[
+"AudioNova V9 Custom 13",
+108,
+"premium",
+1
+],
+[
+"AudioNova V9 Custom 312",
+108,
+"premium",
+1
+],
+[
+"AudioNova V9 Custom 10 NW",
+108,
+"premium",
+1
 ],
 [
 "AudioNova V7",
@@ -10735,10 +11059,46 @@
 0
 ],
 [
+"AudioNova V7 Custom 13",
+108,
+"advanced",
+1
+],
+[
+"AudioNova V7 Custom 312",
+108,
+"advanced",
+1
+],
+[
+"AudioNova V7 Custom 10 NW",
+108,
+"advanced",
+1
+],
+[
 "AudioNova V5",
 108,
 "standard",
 0
+],
+[
+"AudioNova V5 Custom 13",
+108,
+"standard",
+1
+],
+[
+"AudioNova V5 Custom 312",
+108,
+"standard",
+1
+],
+[
+"AudioNova V5 Custom 10 NW",
+108,
+"standard",
+1
 ],
 [
 "AudioNova V3",
@@ -10747,10 +11107,46 @@
 0
 ],
 [
+"AudioNova V3 Custom 13",
+108,
+"essential",
+1
+],
+[
+"AudioNova V3 Custom 312",
+108,
+"essential",
+1
+],
+[
+"AudioNova V3 Custom 10 NW",
+108,
+"essential",
+1
+],
+[
 "AudioNova V1",
 108,
 "essential",
 0
+],
+[
+"AudioNova V1 Custom 13",
+108,
+"essential",
+1
+],
+[
+"AudioNova V1 Custom 312",
+108,
+"essential",
+1
+],
+[
+"AudioNova V1 Custom 10 NW",
+108,
+"essential",
+1
 ],
 [
 "AudioNova A",
@@ -10765,10 +11161,46 @@
 0
 ],
 [
+"AudioNova S9 Custom 13",
+110,
+"premium",
+1
+],
+[
+"AudioNova S9 Custom 312",
+110,
+"premium",
+1
+],
+[
+"AudioNova S9 Custom 10 NW",
+110,
+"premium",
+1
+],
+[
 "AudioNova S7",
 110,
 "advanced",
 0
+],
+[
+"AudioNova S7 Custom 13",
+110,
+"advanced",
+1
+],
+[
+"AudioNova S7 Custom 312",
+110,
+"advanced",
+1
+],
+[
+"AudioNova S7 Custom 10 NW",
+110,
+"advanced",
+1
 ],
 [
 "AudioNova S5",
@@ -10777,16 +11209,70 @@
 0
 ],
 [
+"AudioNova S5 Custom 13",
+110,
+"standard",
+1
+],
+[
+"AudioNova S5 Custom 312",
+110,
+"standard",
+1
+],
+[
+"AudioNova S5 Custom 10 NW",
+110,
+"standard",
+1
+],
+[
 "AudioNova S3",
 110,
 "essential",
 0
 ],
 [
+"AudioNova S3 Custom 13",
+110,
+"essential",
+1
+],
+[
+"AudioNova S3 Custom 312",
+110,
+"essential",
+1
+],
+[
+"AudioNova S3 Custom 10 NW",
+110,
+"essential",
+1
+],
+[
 "AudioNova S1",
 110,
 "essential",
 0
+],
+[
+"AudioNova S1 Custom 13",
+110,
+"essential",
+1
+],
+[
+"AudioNova S1 Custom 312",
+110,
+"essential",
+1
+],
+[
+"AudioNova S1 Custom 10 NW",
+110,
+"essential",
+1
 ],
 [
 "Phonak TV Connector",

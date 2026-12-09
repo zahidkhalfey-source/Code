@@ -131,15 +131,15 @@ fam("Unitron","un-prem","Smile",2025,"{s} {t}",U5,["Moxi S-R"],"high","May 2025.
 # years are inferred from the matching Unitron platform; S = Smile (latest).
 AN_NOTE = "Year inferred from sister Unitron platform; confirm."
 fam("AudioNova","an-main","North",2015,"NovaS. Elite {t}{s}",["Pro","80","70","60","50"],[""],"low",AN_NOTE)
-fam("AudioNova","an-power","North",2015,"NovaS. Power {t}{s}",["Pro","80","70","60","50"],[""],"low",AN_NOTE+" Tech levels assumed same as Elite.",disc=2018)
-fam("AudioNova","an-main","Tempus",2018,"AudioNova T{t}{s}",["90","70","50","30"],[""],"medium",AN_NOTE)
+fam("AudioNova","an-power","North",2015,"NovaS. Power {t}{s}",["Pro","80","70","60","50"],[""],"low",AN_NOTE+" Tech levels same as Elite (confirmed by Boots).",disc=2018)
+fam("AudioNova","an-main","Tempus",2019,"AudioNova T{t}{s}",["90","70","50","30"],["", " Custom 13", " Custom 312", " Custom 10 NW"],"medium","Part of Boots' original AudioNova range (2019); Tempus-based.")
 fam("AudioNova","an-basic","Basic+",2019,"AN Basic+{t}{s}",[""],[""],"low",AN_NOTE+" Entry level; replaced by AudioNova A (approx.).",disc=2024)
-fam("AudioNova","an-main","Discover",2019,"AudioNova D{t}{s}",["90","70","50","30"],[""],"medium",AN_NOTE)
-fam("AudioNova","an-main","Discover Next",2020,"AudioNova DX{t}{s}",["90","70","50","30"],[""],"medium",AN_NOTE)
-fam("AudioNova","an-main","Blu",2021,"AudioNova B{t}{s}",["9","7","5","3","1"],[""],"medium",AN_NOTE)
-fam("AudioNova","an-main","Vivante",2023,"AudioNova V{t}{s}",["9","7","5","3","1"],[""],"medium",AN_NOTE)
+fam("AudioNova","an-main","Discover",2019,"AudioNova D{t}{s}",["90","70","50","30"],["", " Custom 13", " Custom 312", " Custom 10 NW"],"medium","Part of Boots' original AudioNova range (2019); Discover-based (Unitron Discover Apr 2019).")
+fam("AudioNova","an-main","Discover Next",2020,"AudioNova DX{t}{s}",["90","70","50","30"],["", " Custom 13", " Custom 312", " Custom 10 NW"],"medium","Original Boots AudioNova range; assumed Discover Next (Unitron, Mar 2020). Confirm.")
+fam("AudioNova","an-main","Blu",2021,"AudioNova B{t}{s}",["9","7","5","3","1"],["", " Custom 13", " Custom 312", " Custom 10 NW"],"medium","Blu-based (Unitron Blu Apr 2021).")
+fam("AudioNova","an-main","Vivante",2023,"AudioNova V{t}{s}",["9","7","5","3","1"],["", " Custom 13", " Custom 312", " Custom 10 NW"],"medium",AN_NOTE)
 fam("AudioNova","an-ativo","Ativo",2024,"AudioNova A{t}{s}",[""],[""],"medium",AN_NOTE+" Entry range (Ativo).")
-fam("AudioNova","an-main","Smile",2025,"AudioNova S{t}{s}",["9","7","5","3","1"],[""],"high","Latest AudioNova platform (Smile).")
+fam("AudioNova","an-main","Smile",2025,"AudioNova S{t}{s}",["9","7","5","3","1"],["", " Custom 13", " Custom 312", " Custom 10 NW"],"high","Latest AudioNova platform (Smile).")
 
 # ---------------- Accessories ----------------
 # Digital wireless accessories Boots can send to the manufacturer for repair.
