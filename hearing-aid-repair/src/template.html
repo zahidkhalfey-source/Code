@@ -214,8 +214,10 @@ function showResult(){
     <div class="costs">
       <div class="cost" id="cIn"><span class="muted small">In warranty</span><b>${money(price.inW) ?? "Not set"}</b></div>
       <div class="cost" id="cOut"><span class="muted small">Out of warranty (per aid)</span><b>${money(price.outW) ?? "Not set"}</b></div>
-      ${x.custom ? `<div class="cost" style="grid-column:1/-1"><span class="muted small">Reshell — custom aid cracked or damaged by the customer (per aid)</span><b>${money(ms.reshell) ?? "Not set"}</b></div>` : ""}
+      ${x.custom ? `<div class="cost" id="cRes" style="grid-column:1/-1"><span class="muted small">Reshell — custom aid cracked or damaged by the customer (per aid, applies in or out of warranty)</span><b>${money(ms.reshell) ?? "Not set"}</b>
+        <label style="font-weight:400;margin:8px 0 0;display:flex;gap:8px;align-items:center"><input type="checkbox" id="dmg" style="width:auto"> Shell is cracked / damaged by the customer</label></div>` : ""}
     </div>
+    <p id="total" style="font-size:1.1rem;margin:14px 0 0"></p>
     <p class="hint">Prices come from Settings (${esc(f.m)}, ${BAND_LABEL[x.band]}).</p>` : ""}
     <details style="margin-top:12px"><summary>Enter official repair end date for ${esc(f.name)}</summary>
       <div class="row" style="margin-top:10px">
@@ -224,19 +226,35 @@ function showResult(){
       </div>
     </details>`;
   const pd = $("#pd");
-  if (pd){ const upd = ()=>{ sessionStorage.setItem("pd", pd.value); warranty(pd.value, ms); }; pd.addEventListener("input", upd); upd(); }
+  if (pd){ const upd = ()=>{ sessionStorage.setItem("pd", pd.value); warranty(pd.value, ms, price); };
+    pd.addEventListener("input", upd); $("#dmg")?.addEventListener("change", upd); upd(); }
   $("#ovSave").onclick = ()=>{ S.overrides[ovKey] = {end:$("#ovEnd").value}; save(); showResult(); };
   $("#ovClear").onclick = ()=>{ delete S.overrides[ovKey]; save(); showResult(); };
 }
-function warranty(date, ms){
-  const w = $("#wstatus"), yrs = parseFloat(ms.warranty);
-  $("#cIn").classList.remove("active"); $("#cOut").classList.remove("active");
-  if (!date){ w.innerHTML = `<span class="muted">Enter the date to check</span>`; return; }
-  if (!yrs){ w.innerHTML = `<span class="muted">Set warranty length for ${esc(current.f.m)} in Settings</span>`; return; }
-  const end = new Date(date); end.setMonth(end.getMonth()+Math.round(yrs*12));
-  const inW = end > new Date();
-  w.innerHTML = `<span class="badge ${inW?"ok":"warn"}">${inW?"In warranty":"Out of warranty"}</span> <span class="small muted">${inW?"until":"ended"} ${end.toLocaleDateString("en-GB")}</span>`;
-  $(inW?"#cIn":"#cOut").classList.add("active");
+function warranty(date, ms, price){
+  const w = $("#wstatus"), yrs = parseFloat(ms.warranty), tot = $("#total");
+  document.querySelectorAll(".cost").forEach(c=>c.classList.remove("active"));
+  const dmg = $("#dmg")?.checked;
+  let inW = null;
+  if (!date) w.innerHTML = `<span class="muted">Enter the date to check</span>`;
+  else if (!yrs) w.innerHTML = `<span class="muted">Set warranty length for ${esc(current.f.m)} in Settings</span>`;
+  else {
+    const end = new Date(date); end.setMonth(end.getMonth()+Math.round(yrs*12));
+    inW = end > new Date();
+    w.innerHTML = `<span class="badge ${inW?"ok":"warn"}">${inW?"In warranty":"Out of warranty"}</span> <span class="small muted">${inW?"until":"ended"} ${end.toLocaleDateString("en-GB")}</span>`;
+  }
+  // Only one charge per aid: if the shell is damaged, the higher of the reshell
+  // charge and the repair charge applies (the reshell covers the repair).
+  const repair = inW===null ? null : +(inW ? price.inW : price.outW) || 0;
+  const reshell = +ms.reshell || 0;
+  let charge = null, which = null;
+  if (dmg) {
+    if (repair===null || reshell >= repair) { charge = reshell; which = "#cRes"; }
+    else { charge = repair; which = inW ? "#cIn" : "#cOut"; }
+  } else if (repair!==null) { charge = repair; which = inW ? "#cIn" : "#cOut"; }
+  if (which) $(which).classList.add("active");
+  tot.innerHTML = charge===null ? "" : `Charge for this aid: <b>${money(charge)}</b>` +
+    (dmg ? ` <span class="small muted">(one charge only, the reshell covers the repair)</span>` : "");
 }
 
 // ---- settings ----

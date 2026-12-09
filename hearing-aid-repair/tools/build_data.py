@@ -61,7 +61,7 @@ fam("Phonak","ph-sphere","Infinio",2024,"Audéo Sphere I{t}{s}",["90","70"],[""]
 fam("Phonak","ph-ric-ultra","Infinio",2025,"Audéo Infinio Ultra I{t}-{s}",P4,["R"],"high","Oct 2025; firmware upgrade from Infinio.")
 fam("Phonak","ph-sphere-ultra","Infinio",2025,"Audéo Infinio Ultra Sphere I{t}{s}",["90","70"],[""],"high")
 fam("Phonak","ph-custom","Infinio",2025,"Virto R Infinio I{t}{s}",P4,[""],"high","Aug 2025, first rechargeable custom.")
-fam("Phonak","ph-custom2","Infinio",2026,"Virto Infinio I{t}-{s}",P4,["Titanium","10 NW O"],"low","Single source; verify.")
+fam("Phonak","ph-custom2","Infinio",2026,"Virto Infinio I{t}-{s}",P4,["Titanium","10 NW O"],"low","Single source (AudiologyOnline, Jun 2026); included on request, verify.")
 fam("Phonak","ph-ric","EON",2026,"Audéo EON R {t}{s}",P4,[""],"medium","Launched 24 Aug 2026; tech levels unverified.")
 fam("Phonak","ph-sphere","EON",2026,"Audéo EON Sphere {t}{s}",["90","70"],[""],"medium")
 fam("Phonak","ph-cros-eon","EON",2026,"CROS EON R{s}",[""],[""],"high")
