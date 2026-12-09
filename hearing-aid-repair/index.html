@@ -99,7 +99,7 @@ function defaults(){
   const mfrs = [...new Set(DATA.families.map(f=>f.m)), "Coselgi", "AudioNova"];
   const s = {mfr:{}, overrides:{}, extraCsv:"", charges:{}};
   // Other Boots repair charges (£, inc VAT)
-  s.charges = {accPhonak:95, accStarkey:95, accWarranty:"", cshell:50, slimSoft:50, slim:25};
+  s.charges = {accPhonak:95, accStarkey:95, accWarranty:2, epWarranty:2, cshell:50, slimSoft:50, slim:25};
   // Boots UK policy: 4-year warranty (no charge), £149 per aid out of warranty,
   // £150 reshell for custom aids cracked/damaged by the customer.
   for (const m of mfrs) s.mfr[m] = {support:5, warranty:4, reshell:150, prices:Object.fromEntries(BANDS.map(b=>[b,{inW:0,outW:149}]))};
@@ -262,6 +262,15 @@ function showResult(){
       <label>What needs repairing?</label>
       <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="aidRep" checked style="width:auto"> The hearing aid itself</label>
       ${!x.custom ? earpieces(f).map(e=>`<label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" class="ep" data-label="${esc(e.label)}" data-price="${esc(e.price)}" style="width:auto"> ${esc(e.label)} <span class="muted">(${money(e.price) ?? "Not set"})</span></label>`).join("") : ""}
+      <div id="epBox" hidden style="margin:10px 0 0 26px;padding:12px;border:1px solid var(--line);border-radius:10px">
+        <div class="row">
+          <div><label for="epDate">Date earpiece / shell was made</label><input type="date" id="epDate" max="${new Date().toISOString().slice(0,10)}"></div>
+          <div><label>Earpiece warranty (${esc(S.charges.epWarranty)} years)</label><div id="epStatus" style="padding:10px 0"></div></div>
+        </div>
+        <label style="margin-top:8px">What is wrong with it?</label>
+        <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="radio" name="epWhy" value="faulty" checked style="width:auto"> Faulty (free within warranty)</label>
+        <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="radio" name="epWhy" value="damage" style="width:auto"> Cracked, smashed or damaged (always charged)</label>
+      </div>
     </div>
     <p id="total" style="font-size:1.1rem;margin:14px 0 0"></p>
     <p class="hint">Prices come from Settings (${esc(f.m)}, ${BAND_LABEL[x.band]}).</p>` : ""}
@@ -274,12 +283,17 @@ function showResult(){
   const pd = $("#pd");
   if (f.repair){ const upd = ()=>{ if (pd) sessionStorage.setItem("pd", pd.value); warranty(pd ? pd.value : "old", ms, price); };
     pd?.addEventListener("input", upd); $("#dmg")?.addEventListener("change", upd);
-    $("#aidRep")?.addEventListener("change", upd); document.querySelectorAll(".ep").forEach(e=>e.addEventListener("change", upd)); upd(); }
+    $("#aidRep")?.addEventListener("change", upd);
+    document.querySelectorAll(".ep, #epDate, [name=epWhy]").forEach(e=>e.addEventListener("input", upd));
+    document.querySelectorAll(".ep").forEach(e=>e.addEventListener("change", ()=>{ const ed=$("#epDate"); if (ed && !ed.value && pd?.value) ed.value = pd.value; upd(); }));
+    upd(); }
   $("#ovSave").onclick = ()=>{ S.overrides[ovKey] = {end:$("#ovEnd").value}; save(); showResult(); };
   $("#ovClear").onclick = ()=>{ delete S.overrides[ovKey]; save(); showResult(); };
 }
 function earpieces(f){
   const C = S.charges, list = [];
+  // Earpiece shell repairs are offered for Phonak, Unitron and AudioNova only.
+  if (!["Phonak","Unitron","AudioNova"].includes(f.m)) return list;
   if (f.m === "Phonak") list.push({label:"Phonak C-Shell repair", price:C.cshell});
   list.push({label:"Slim Tip Soft custom shell repair", price:C.slimSoft}, {label:"Slim Tip custom shell repair", price:C.slim});
   return list;
@@ -310,14 +324,29 @@ function warranty(date, ms, price){
   const aidRep = $("#aidRep") ? $("#aidRep").checked : true;
   if (!aidRep) { charge = 0; which = null; }
   if (which) $(which).classList.add("active");
-  const eps = [...document.querySelectorAll(".ep:checked")].map(e=>({label:e.dataset.label, price:+e.dataset.price||0}));
+  // Earpieces: 2-year warranty from when they were made; damage is always charged.
+  const epChecked = [...document.querySelectorAll(".ep:checked")];
+  const box = $("#epBox"); if (box) box.hidden = !epChecked.length;
+  let epInW = null;
+  if (epChecked.length) {
+    const ed = $("#epDate").value, ey = parseFloat(S.charges.epWarranty), st = $("#epStatus");
+    if (!ed) st.innerHTML = `<span class="muted">Enter the date to check</span>`;
+    else if (!ey) st.innerHTML = `<span class="muted">Set earpiece warranty in Settings</span>`;
+    else { const end = new Date(ed); end.setMonth(end.getMonth()+Math.round(ey*12)); epInW = end > new Date();
+      st.innerHTML = `<span class="badge ${epInW?"ok":"warn"}">${epInW?"In warranty":"Out of warranty"}</span> <span class="small muted">${epInW?"until":"ended"} ${end.toLocaleDateString("en-GB")}</span>`; }
+  }
+  const epDamage = document.querySelector("[name=epWhy]:checked")?.value === "damage";
+  const eps = epChecked.map(e=>{ const full = +e.dataset.price||0;
+    const price = epDamage ? full : epInW===true ? 0 : epInW===false ? full : null;
+    return {label:e.dataset.label + (epDamage ? " (damage)" : epInW ? " (in warranty)" : ""), price}; });
   if (charge===null && !eps.length) { tot.innerHTML = ""; return; }
   const lines = [];
   if (aidRep && charge!==null) lines.push(`Hearing aid: ${money(charge)}` + (dmg ? " (reshell; covers the repair)" : ""));
   else if (aidRep) lines.push(`Hearing aid: enter the date to work out the charge`);
-  for (const e of eps) lines.push(`${e.label}: ${money(e.price)}`);
-  const total = (charge||0) + eps.reduce((a,e)=>a+e.price,0);
-  tot.innerHTML = `Charge: <b>${money(total) ?? "No charge"}</b>` + (lines.length>1 || eps.length ? `<span class="small muted" style="display:block">${lines.map(esc).join(" · ")}</span>` : "");
+  for (const e of eps) lines.push(`${e.label}: ${e.price===null ? "enter the earpiece date" : money(e.price)}`);
+  const pending = (aidRep && charge===null) || eps.some(e=>e.price===null);
+  const total = (charge||0) + eps.reduce((a,e)=>a+(e.price||0),0);
+  tot.innerHTML = `Charge: <b>${pending ? "—" : money(total)}</b>` + (lines.length>1 || eps.length ? `<span class="small muted" style="display:block">${lines.map(esc).join(" · ")}</span>` : "");
 }
 
 // ---- settings ----
@@ -332,7 +361,7 @@ function renderSettings(){
       <td><input type="number" min="0" step="0.01" data-m="${esc(m)}" data-b="${b}" data-k="inW" value="${esc(S.mfr[m].prices[b].inW)}" placeholder="Not set"></td>
       <td><input type="number" min="0" step="0.01" data-m="${esc(m)}" data-b="${b}" data-k="outW" value="${esc(S.mfr[m].prices[b].outW)}" placeholder="Not set"></td></tr>`)).join("");
   const CL = {accPhonak:"Phonak Digital Wireless Accessory Repair Charge", accStarkey:"Starkey Digital Wireless Accessory Repair Charge",
-    accWarranty:"Accessory warranty (years)", cshell:"Phonak C-Shell repair", slimSoft:"Slim Tip Soft custom shell repair", slim:"Slim Tip custom shell repair"};
+    accWarranty:"Accessory warranty (years)", epWarranty:"C-Shell / Slim Tip warranty (years)", cshell:"Phonak C-Shell repair", slimSoft:"Slim Tip Soft custom shell repair", slim:"Slim Tip custom shell repair"};
   $("#chargeTable").innerHTML = Object.keys(CL).map(k=>`<tr><td>${CL[k]}</td><td style="width:140px"><input type="number" min="0" step="0.01" data-c="${k}" value="${esc(S.charges[k])}" placeholder="Not set"></td></tr>`).join("");
   $("#extraCsv").value = S.extraCsv;
 }
