@@ -1316,133 +1316,133 @@
 },
 {
 "id": 101,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"m": "AudioNova",
+"plat": "North",
+"year": 2015,
+"disc": 2018,
+"dateOk": false,
+"kind": "aid",
+"conf": "low",
+"note": "Year inferred from sister Unitron platform; confirm.",
 "repair": true,
-"name": "Phonak TV Connector"
+"name": "NovaS. Elite"
 },
 {
 "id": 102,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"m": "AudioNova",
+"plat": "North",
+"year": 2015,
+"disc": 2018,
+"dateOk": false,
+"kind": "aid",
+"conf": "low",
+"note": "Year inferred from sister Unitron platform; confirm. Tech levels assumed same as Elite.",
 "repair": true,
-"name": "Phonak PartnerMic"
+"name": "NovaS. Power"
 },
 {
 "id": 103,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"m": "AudioNova",
+"plat": "Tempus",
+"year": 2018,
+"disc": 2019,
+"dateOk": false,
+"kind": "aid",
+"conf": "medium",
+"note": "Year inferred from sister Unitron platform; confirm.",
 "repair": true,
-"name": "Roger On"
+"name": "AudioNova T"
 },
 {
 "id": 104,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"m": "AudioNova",
+"plat": "Basic+",
+"year": 2019,
+"disc": 2024,
+"dateOk": false,
+"kind": "aid",
+"conf": "low",
+"note": "Year inferred from sister Unitron platform; confirm. Entry level; replaced by AudioNova A (approx.).",
 "repair": true,
-"name": "Roger On iN"
+"name": "AN Basic+"
 },
 {
 "id": 105,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"m": "AudioNova",
+"plat": "Discover",
+"year": 2019,
+"disc": 2020,
+"dateOk": false,
+"kind": "aid",
+"conf": "medium",
+"note": "Year inferred from sister Unitron platform; confirm.",
 "repair": true,
-"name": "Roger Select"
+"name": "AudioNova D"
 },
 {
 "id": 106,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"m": "AudioNova",
+"plat": "Discover Next",
+"year": 2020,
+"disc": 2021,
+"dateOk": false,
+"kind": "aid",
+"conf": "medium",
+"note": "Year inferred from sister Unitron platform; confirm.",
 "repair": true,
-"name": "Roger Select iN"
+"name": "AudioNova DX"
 },
 {
 "id": 107,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
-"dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"m": "AudioNova",
+"plat": "Blu",
+"year": 2021,
+"disc": 2023,
+"dateOk": false,
+"kind": "aid",
+"conf": "medium",
+"note": "Year inferred from sister Unitron platform; confirm.",
 "repair": true,
-"name": "Roger Pen"
+"name": "AudioNova B"
 },
 {
 "id": 108,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
-"disc": null,
+"m": "AudioNova",
+"plat": "Vivante",
+"year": 2023,
+"disc": 2025,
 "dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"kind": "aid",
+"conf": "medium",
+"note": "Year inferred from sister Unitron platform; confirm.",
 "repair": true,
-"name": "Roger Pen iN"
+"name": "AudioNova V"
 },
 {
 "id": 109,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
+"m": "AudioNova",
+"plat": "Ativo",
+"year": 2024,
 "disc": null,
 "dateOk": true,
-"kind": "acc",
-"conf": "high",
-"note": "Phonak digital wireless accessory.",
+"kind": "aid",
+"conf": "medium",
+"note": "Year inferred from sister Unitron platform; confirm. Entry range (Ativo).",
 "repair": true,
-"name": "Roger Clip-On Mic"
+"name": "AudioNova A"
 },
 {
 "id": 110,
-"m": "Phonak",
-"plat": "Accessory",
-"year": null,
+"m": "AudioNova",
+"plat": "Smile",
+"year": 2025,
 "disc": null,
 "dateOk": true,
-"kind": "acc",
+"kind": "aid",
 "conf": "high",
-"note": "Phonak digital wireless accessory.",
+"note": "Latest AudioNova platform (Smile).",
 "repair": true,
-"name": "Roger Table Mic II"
+"name": "AudioNova S"
 },
 {
 "id": 111,
@@ -1455,7 +1455,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger NeckLoop"
+"name": "Phonak TV Connector"
 },
 {
 "id": 112,
@@ -1468,7 +1468,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Focus II"
+"name": "Phonak PartnerMic"
 },
 {
 "id": 113,
@@ -1481,7 +1481,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger Touchscreen Mic"
+"name": "Roger On"
 },
 {
 "id": 114,
@@ -1494,7 +1494,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger EasyPen"
+"name": "Roger On iN"
 },
 {
 "id": 115,
@@ -1507,7 +1507,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger MyLink"
+"name": "Roger Select"
 },
 {
 "id": 116,
@@ -1520,7 +1520,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger X receiver"
+"name": "Roger Select iN"
 },
 {
 "id": 117,
@@ -1533,7 +1533,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Roger 21 receiver"
+"name": "Roger Pen"
 },
 {
 "id": 118,
@@ -1546,7 +1546,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak RemoteControl"
+"name": "Roger Pen iN"
 },
 {
 "id": 119,
@@ -1559,7 +1559,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak TVLink II"
+"name": "Roger Clip-On Mic"
 },
 {
 "id": 120,
@@ -1572,7 +1572,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak ComPilot II"
+"name": "Roger Table Mic II"
 },
 {
 "id": 121,
@@ -1585,7 +1585,7 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak ComPilot Air II"
+"name": "Roger NeckLoop"
 },
 {
 "id": 122,
@@ -1598,10 +1598,140 @@
 "conf": "high",
 "note": "Phonak digital wireless accessory.",
 "repair": true,
-"name": "Phonak RemoteMic"
+"name": "Roger Focus II"
 },
 {
 "id": 123,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Roger Touchscreen Mic"
+},
+{
+"id": 124,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Roger EasyPen"
+},
+{
+"id": 125,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Roger MyLink"
+},
+{
+"id": 126,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Roger X receiver"
+},
+{
+"id": 127,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Roger 21 receiver"
+},
+{
+"id": 128,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Phonak RemoteControl"
+},
+{
+"id": 129,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Phonak TVLink II"
+},
+{
+"id": 130,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Phonak ComPilot II"
+},
+{
+"id": 131,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Phonak ComPilot Air II"
+},
+{
+"id": 132,
+"m": "Phonak",
+"plat": "Accessory",
+"year": null,
+"disc": null,
+"dateOk": true,
+"kind": "acc",
+"conf": "high",
+"note": "Phonak digital wireless accessory.",
+"repair": true,
+"name": "Phonak RemoteMic"
+},
+{
+"id": 133,
 "m": "Starkey",
 "plat": "Accessory",
 "year": null,
@@ -1614,7 +1744,7 @@
 "name": "Starkey TV Streamer"
 },
 {
-"id": 124,
+"id": 134,
 "m": "Starkey",
 "plat": "Accessory",
 "year": null,
@@ -1627,7 +1757,7 @@
 "name": "Starkey Remote Microphone+"
 },
 {
-"id": 125,
+"id": 135,
 "m": "Starkey",
 "plat": "Accessory",
 "year": null,
@@ -1640,7 +1770,7 @@
 "name": "Starkey Table Microphone"
 },
 {
-"id": 126,
+"id": 136,
 "m": "Starkey",
 "plat": "Accessory",
 "year": null,
@@ -1653,7 +1783,7 @@
 "name": "Starkey Mini Remote Microphone"
 },
 {
-"id": 127,
+"id": 137,
 "m": "Starkey",
 "plat": "Accessory",
 "year": null,
@@ -1666,7 +1796,7 @@
 "name": "Starkey Remote"
 },
 {
-"id": 128,
+"id": 138,
 "m": "Starkey",
 "plat": "Accessory",
 "year": null,
@@ -1679,7 +1809,7 @@
 "name": "SurfLink Media 2"
 },
 {
-"id": 129,
+"id": 139,
 "m": "Starkey",
 "plat": "Accessory",
 "year": null,
@@ -1692,7 +1822,7 @@
 "name": "SurfLink Mobile 2"
 },
 {
-"id": 130,
+"id": 140,
 "m": "Starkey",
 "plat": "Accessory",
 "year": null,
@@ -10425,182 +10555,416 @@
 0
 ],
 [
-"Phonak TV Connector",
+"NovaS. Elite Pro",
+101,
+"premium",
+0
+],
+[
+"NovaS. Elite 80",
+101,
+"advanced",
+0
+],
+[
+"NovaS. Elite 70",
 101,
 "standard",
 0
 ],
 [
-"Phonak PartnerMic",
+"NovaS. Elite 60",
+101,
+"essential",
+0
+],
+[
+"NovaS. Elite 50",
+101,
+"essential",
+0
+],
+[
+"NovaS. Power Pro",
+102,
+"premium",
+0
+],
+[
+"NovaS. Power 80",
+102,
+"advanced",
+0
+],
+[
+"NovaS. Power 70",
 102,
 "standard",
 0
 ],
 [
-"Roger On",
+"NovaS. Power 60",
+102,
+"essential",
+0
+],
+[
+"NovaS. Power 50",
+102,
+"essential",
+0
+],
+[
+"AudioNova T90",
+103,
+"premium",
+0
+],
+[
+"AudioNova T70",
+103,
+"advanced",
+0
+],
+[
+"AudioNova T50",
 103,
 "standard",
 0
 ],
 [
-"Roger On iN",
+"AudioNova T30",
+103,
+"essential",
+0
+],
+[
+"AN Basic+",
 104,
 "standard",
 0
 ],
 [
-"Roger Select",
+"AudioNova D90",
+105,
+"premium",
+0
+],
+[
+"AudioNova D70",
+105,
+"advanced",
+0
+],
+[
+"AudioNova D50",
 105,
 "standard",
 0
 ],
 [
-"Roger Select iN",
+"AudioNova D30",
+105,
+"essential",
+0
+],
+[
+"AudioNova DX90",
+106,
+"premium",
+0
+],
+[
+"AudioNova DX70",
+106,
+"advanced",
+0
+],
+[
+"AudioNova DX50",
 106,
 "standard",
 0
 ],
 [
-"Roger Pen",
+"AudioNova DX30",
+106,
+"essential",
+0
+],
+[
+"AudioNova B9",
+107,
+"premium",
+0
+],
+[
+"AudioNova B7",
+107,
+"advanced",
+0
+],
+[
+"AudioNova B5",
 107,
 "standard",
 0
 ],
 [
-"Roger Pen iN",
+"AudioNova B3",
+107,
+"essential",
+0
+],
+[
+"AudioNova B1",
+107,
+"essential",
+0
+],
+[
+"AudioNova V9",
+108,
+"premium",
+0
+],
+[
+"AudioNova V7",
+108,
+"advanced",
+0
+],
+[
+"AudioNova V5",
 108,
 "standard",
 0
 ],
 [
-"Roger Clip-On Mic",
+"AudioNova V3",
+108,
+"essential",
+0
+],
+[
+"AudioNova V1",
+108,
+"essential",
+0
+],
+[
+"AudioNova A",
 109,
 "standard",
 0
 ],
 [
-"Roger Table Mic II",
+"AudioNova S9",
+110,
+"premium",
+0
+],
+[
+"AudioNova S7",
+110,
+"advanced",
+0
+],
+[
+"AudioNova S5",
 110,
 "standard",
 0
 ],
 [
-"Roger NeckLoop",
+"AudioNova S3",
+110,
+"essential",
+0
+],
+[
+"AudioNova S1",
+110,
+"essential",
+0
+],
+[
+"Phonak TV Connector",
 111,
 "standard",
 0
 ],
 [
-"Roger Focus II",
+"Phonak PartnerMic",
 112,
 "standard",
 0
 ],
 [
-"Roger Touchscreen Mic",
+"Roger On",
 113,
 "standard",
 0
 ],
 [
-"Roger EasyPen",
+"Roger On iN",
 114,
 "standard",
 0
 ],
 [
-"Roger MyLink",
+"Roger Select",
 115,
 "standard",
 0
 ],
 [
-"Roger X receiver",
+"Roger Select iN",
 116,
 "standard",
 0
 ],
 [
-"Roger 21 receiver",
+"Roger Pen",
 117,
 "standard",
 0
 ],
 [
-"Phonak RemoteControl",
+"Roger Pen iN",
 118,
 "standard",
 0
 ],
 [
-"Phonak TVLink II",
+"Roger Clip-On Mic",
 119,
 "standard",
 0
 ],
 [
-"Phonak ComPilot II",
+"Roger Table Mic II",
 120,
 "standard",
 0
 ],
 [
-"Phonak ComPilot Air II",
+"Roger NeckLoop",
 121,
 "standard",
 0
 ],
 [
-"Phonak RemoteMic",
+"Roger Focus II",
 122,
 "standard",
 0
 ],
 [
-"Starkey TV Streamer",
+"Roger Touchscreen Mic",
 123,
 "standard",
 0
 ],
 [
-"Starkey Remote Microphone+",
+"Roger EasyPen",
 124,
 "standard",
 0
 ],
 [
-"Starkey Table Microphone",
+"Roger MyLink",
 125,
 "standard",
 0
 ],
 [
-"Starkey Mini Remote Microphone",
+"Roger X receiver",
 126,
 "standard",
 0
 ],
 [
-"Starkey Remote",
+"Roger 21 receiver",
 127,
 "standard",
 0
 ],
 [
-"SurfLink Media 2",
+"Phonak RemoteControl",
 128,
 "standard",
 0
 ],
 [
-"SurfLink Mobile 2",
+"Phonak TVLink II",
 129,
 "standard",
 0
 ],
 [
-"SurfLink Remote Microphone 2",
+"Phonak ComPilot II",
 130,
+"standard",
+0
+],
+[
+"Phonak ComPilot Air II",
+131,
+"standard",
+0
+],
+[
+"Phonak RemoteMic",
+132,
+"standard",
+0
+],
+[
+"Starkey TV Streamer",
+133,
+"standard",
+0
+],
+[
+"Starkey Remote Microphone+",
+134,
+"standard",
+0
+],
+[
+"Starkey Table Microphone",
+135,
+"standard",
+0
+],
+[
+"Starkey Mini Remote Microphone",
+136,
+"standard",
+0
+],
+[
+"Starkey Remote",
+137,
+"standard",
+0
+],
+[
+"SurfLink Media 2",
+138,
+"standard",
+0
+],
+[
+"SurfLink Mobile 2",
+139,
+"standard",
+0
+],
+[
+"SurfLink Remote Microphone 2",
+140,
 "standard",
 0
 ]

@@ -89,5 +89,12 @@ Unitron,Vivante,2024,Stride V-M / Stride V-SP / Stride V-UP,BTE,high,Oct 2024
 Unitron,Ativo,2024,Ativo,"lower-cost line; not US",high,Oct 2024
 Unitron,Smile,2025,Moxi S-R,"RIC rechargeable; ERA chip",high,May 2025
 Coselgi,(Widex rebrand),,TBC,,low,awaiting list from Coselgi software
-AudioNova,(Phonak sister brand),,N range,,low,awaiting list
-AudioNova,(Phonak sister brand),,S range,,low,awaiting list
+AudioNova,Smile,2025,AudioNova S,"1/3/5/7/9",high,latest platform (per Boots)
+AudioNova,Ativo,2024,AudioNova A,,medium,year inferred from Unitron
+AudioNova,Vivante,2023,AudioNova V,"1/3/5/7/9",medium,year inferred from Unitron
+AudioNova,Blu,2021,AudioNova B,"1/3/5/7/9",medium,year inferred from Unitron
+AudioNova,Discover Next,2020,AudioNova DX,"30/50/70/90",medium,year inferred from Unitron
+AudioNova,Discover,2019,AudioNova D,"30/50/70/90",medium,year inferred from Unitron
+AudioNova,Basic+,2019,AN Basic+,,low,year inferred
+AudioNova,Tempus,2018,AudioNova T,"30/50/70/90",medium,year inferred from Unitron
+AudioNova,North,2015,NovaS. Elite / NovaS. Power,"50/60/70/80/Pro",low,year inferred; Power tech levels assumed
