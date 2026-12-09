@@ -145,7 +145,7 @@ for f in F:
     elif p in ("Genesis AI","Edge AI","Omega AI","Omega AI+"):
         f["official"] = {"status":"supported","src":SK_SRC+": supported."}
     elif p in ("Livio AI","Livio","Livio Edge AI"):
-        f["official"] = {"status":"unlisted","src":"Not named in Starkey's Dec 2026 repair list (neither supported nor obsolete). Check with Starkey."}
+        f["official"] = {"status":"supported","src":"Supported (confirmed by Boots, Dec 2026; not named in Starkey's email)."}
 
 # ---------------- AudioNova (Sonova own brand, Unitron-based) ----------------
 # Families and tech levels from the Boots fitting software (Dec 2026). Launch
