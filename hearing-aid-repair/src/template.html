@@ -54,8 +54,8 @@
 <main>
   <section class="card">
     <div class="search">
-      <label for="q">Type the hearing aid model</label>
-      <input id="q" type="search" autocomplete="off" placeholder="e.g. Audeo P90-R, Genesis AI 24, Moment 440" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list">
+      <label for="q">Type the hearing aid or accessory</label>
+      <input id="q" type="search" autocomplete="off" placeholder="e.g. Audeo P90-R, Genesis AI 24, Roger On, TV Connector" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list">
       <ul id="list" role="listbox" hidden></ul>
     </div>
     <p class="hint" id="count"></p>
@@ -71,6 +71,8 @@
     <h3 style="font-size:1rem">Repair prices (£) by technology level</h3>
     <p class="small muted">Premium is the top level (e.g. 90 / 2400 / 440 / 9), Essential the lowest.</p>
     <div style="overflow:auto"><table id="priceTable"></table></div>
+    <h3 style="font-size:1rem">Other repair charges (£)</h3>
+    <div style="overflow:auto"><table id="chargeTable"></table></div>
     <h3 style="font-size:1rem">Add models (e.g. Coselgi, AudioNova)</h3>
     <p class="small muted">Paste CSV lines: <code>manufacturer,model,launch_year,discontinued_year,level,custom</code> (level = premium/advanced/standard/essential; discontinued year may be blank; custom = yes for in-the-ear custom aids).</p>
     <textarea id="extraCsv" rows="5" placeholder="AudioNova,AudioNova N1-R,2023,,premium"></textarea>
@@ -95,7 +97,9 @@ const $ = s => document.querySelector(s);
 
 function defaults(){
   const mfrs = [...new Set(DATA.families.map(f=>f.m)), "Coselgi", "AudioNova"];
-  const s = {mfr:{}, overrides:{}, extraCsv:""};
+  const s = {mfr:{}, overrides:{}, extraCsv:"", charges:{}};
+  // Other Boots repair charges (£, inc VAT)
+  s.charges = {accPhonak:95, accStarkey:95, accWarranty:"", cshell:50, slimSoft:50, slim:25};
   // Boots UK policy: 4-year warranty (no charge), £149 per aid out of warranty,
   // £150 reshell for custom aids cracked/damaged by the customer.
   for (const m of mfrs) s.mfr[m] = {support:5, warranty:4, reshell:150, prices:Object.fromEntries(BANDS.map(b=>[b,{inW:0,outW:149}]))};
@@ -107,6 +111,7 @@ function load(){
     for (const m in s.mfr) { const sm = s.mfr[m], dm = d.mfr[m] || (d.mfr[m] = defaults().mfr.Phonak);
       for (const k of ["support","warranty","reshell"]) if (sm[k] !== "" && sm[k] != null) dm[k] = sm[k];
       for (const b of BANDS) for (const k of ["inW","outW"]) { const v = sm.prices?.[b]?.[k]; if (v !== "" && v != null) dm.prices[b][k] = v; } }
+    for (const k in (s.charges||{})) if (s.charges[k] !== "" && s.charges[k] != null) d.charges[k] = s.charges[k];
     d.overrides = s.overrides||{}; d.extraCsv = s.extraCsv||""; } } catch(e){}
   return d;
 }
@@ -129,7 +134,8 @@ function buildIndex(){
     const f = {id:"x"+(extraId++), m, plat:"(added)", year:+year||null, disc:+disc||null, conf:"user", note:"Added in Settings.", repair:true, dateOk:!(+disc), name};
     MODELS.push({name, band:BANDS.includes(band)?band:"standard", custom:/^(y|yes|custom|1|true)$/i.test(cust), f, key:norm(m+" "+name), sq:squash(name)});
   }
-  $("#count").textContent = `${MODELS.length.toLocaleString()} models from ${new Set(MODELS.map(x=>x.f.m)).size} manufacturers, 2009 to date.`;
+  const aids = MODELS.filter(x=>x.f.kind!=="acc");
+  $("#count").textContent = `${aids.length.toLocaleString()} hearing aid models from ${new Set(aids.map(x=>x.f.m)).size} manufacturers (2009 to date), plus ${MODELS.length-aids.length} Phonak and Starkey accessories.`;
 }
 
 function search(q){
@@ -186,8 +192,42 @@ function assess(x){
 }
 const money = v => v===""||v==null ? null : (+v===0 ? "No charge" : "£"+Number(v).toFixed(2).replace(/\.00$/,""));
 
+function showAccessory(x){
+  const f = x.f, C = S.charges, price = f.m==="Starkey" ? C.accStarkey : C.accPhonak;
+  const r = $("#result"); r.hidden = false;
+  r.innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start">
+      <div><div class="muted small">${esc(f.m)} accessory</div><h2 style="margin:2px 0 0;font-size:1.4rem">${esc(x.name)}</h2></div>
+      <span class="badge ok">Can be sent for repair</span>
+    </div>
+    <dl><dt>Type</dt><dd>Digital wireless accessory</dd></dl>
+    <div class="row" style="margin-top:16px">
+      <div><label for="pd">Date purchased</label><input type="date" id="pd" max="${new Date().toISOString().slice(0,10)}" value="${esc(sessionStorage.getItem("pd")||"")}"></div>
+      <div><label>Warranty</label><div id="wstatus" style="padding:10px 0"></div></div>
+    </div>
+    <div class="costs">
+      <div class="cost" id="cIn"><span class="muted small">In warranty</span><b>No charge</b></div>
+      <div class="cost" id="cOut"><span class="muted small">Out of warranty — ${esc(f.m)} Digital Wireless Accessory Repair Charge</span><b>${money(price) ?? "Not set"}</b></div>
+    </div>
+    <p id="total" style="font-size:1.1rem;margin:14px 0 0"></p>`;
+  const pd = $("#pd"), upd = ()=>{
+    sessionStorage.setItem("pd", pd.value);
+    const w = $("#wstatus"), yrs = parseFloat(C.accWarranty), tot = $("#total");
+    document.querySelectorAll(".cost").forEach(c=>c.classList.remove("active")); tot.innerHTML = "";
+    if (!pd.value) { w.innerHTML = `<span class="muted">Enter the date to check</span>`; return; }
+    if (!yrs) { w.innerHTML = `<span class="muted">Set accessory warranty length in Settings</span>`; return; }
+    const end = new Date(pd.value); end.setMonth(end.getMonth()+Math.round(yrs*12));
+    const inW = end > new Date();
+    w.innerHTML = `<span class="badge ${inW?"ok":"warn"}">${inW?"In warranty":"Out of warranty"}</span> <span class="small muted">${inW?"until":"ended"} ${end.toLocaleDateString("en-GB")}</span>`;
+    $(inW?"#cIn":"#cOut").classList.add("active");
+    tot.innerHTML = `Charge for this accessory: <b>${inW ? "No charge" : money(price)}</b>`;
+  };
+  pd.addEventListener("input", upd); upd();
+}
+
 function showResult(){
   const x = current; if (!x) return;
+  if (x.f.kind === "acc") return showAccessory(x);
   const f = x.f, a = assess(x), ms = S.mfr[f.m] || defaults().mfr[f.m] || {prices:{}};
   const price = (ms.prices||{})[x.band] || {};
   const ovKey = f.m+"|"+f.name, ov = S.overrides[ovKey] || {};
@@ -218,6 +258,11 @@ function showResult(){
       ${x.custom ? `<div class="cost" id="cRes" style="grid-column:1/-1"><span class="muted small">Reshell — custom aid cracked or damaged by the customer (per aid, applies in or out of warranty)</span><b>${money(ms.reshell) ?? "Not set"}</b>
         <label style="font-weight:400;margin:8px 0 0;display:flex;gap:8px;align-items:center"><input type="checkbox" id="dmg" style="width:auto"> Shell is cracked / damaged by the customer</label></div>` : ""}
     </div>
+    <div style="margin-top:14px">
+      <label>What needs repairing?</label>
+      <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="aidRep" checked style="width:auto"> The hearing aid itself</label>
+      ${!x.custom ? earpieces(f).map(e=>`<label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" class="ep" data-label="${esc(e.label)}" data-price="${esc(e.price)}" style="width:auto"> ${esc(e.label)} <span class="muted">(${money(e.price) ?? "Not set"})</span></label>`).join("") : ""}
+    </div>
     <p id="total" style="font-size:1.1rem;margin:14px 0 0"></p>
     <p class="hint">Prices come from Settings (${esc(f.m)}, ${BAND_LABEL[x.band]}).</p>` : ""}
     <details style="margin-top:12px"><summary>Enter official repair end date for ${esc(f.name)}</summary>
@@ -228,9 +273,16 @@ function showResult(){
     </details>`;
   const pd = $("#pd");
   if (f.repair){ const upd = ()=>{ if (pd) sessionStorage.setItem("pd", pd.value); warranty(pd ? pd.value : "old", ms, price); };
-    pd?.addEventListener("input", upd); $("#dmg")?.addEventListener("change", upd); upd(); }
+    pd?.addEventListener("input", upd); $("#dmg")?.addEventListener("change", upd);
+    $("#aidRep")?.addEventListener("change", upd); document.querySelectorAll(".ep").forEach(e=>e.addEventListener("change", upd)); upd(); }
   $("#ovSave").onclick = ()=>{ S.overrides[ovKey] = {end:$("#ovEnd").value}; save(); showResult(); };
   $("#ovClear").onclick = ()=>{ delete S.overrides[ovKey]; save(); showResult(); };
+}
+function earpieces(f){
+  const C = S.charges, list = [];
+  if (f.m === "Phonak") list.push({label:"Phonak C-Shell repair", price:C.cshell});
+  list.push({label:"Slim Tip Soft custom shell repair", price:C.slimSoft}, {label:"Slim Tip custom shell repair", price:C.slim});
+  return list;
 }
 function warranty(date, ms, price){
   const w = $("#wstatus"), yrs = parseFloat(ms.warranty), tot = $("#total");
@@ -255,9 +307,17 @@ function warranty(date, ms, price){
     if (repair===null || reshell >= repair) { charge = reshell; which = "#cRes"; }
     else { charge = repair; which = inW ? "#cIn" : "#cOut"; }
   } else if (repair!==null) { charge = repair; which = inW ? "#cIn" : "#cOut"; }
+  const aidRep = $("#aidRep") ? $("#aidRep").checked : true;
+  if (!aidRep) { charge = 0; which = null; }
   if (which) $(which).classList.add("active");
-  tot.innerHTML = charge===null ? "" : `Charge for this aid: <b>${money(charge)}</b>` +
-    (dmg ? ` <span class="small muted">(one charge only, the reshell covers the repair)</span>` : "");
+  const eps = [...document.querySelectorAll(".ep:checked")].map(e=>({label:e.dataset.label, price:+e.dataset.price||0}));
+  if (charge===null && !eps.length) { tot.innerHTML = ""; return; }
+  const lines = [];
+  if (aidRep && charge!==null) lines.push(`Hearing aid: ${money(charge)}` + (dmg ? " (reshell; covers the repair)" : ""));
+  else if (aidRep) lines.push(`Hearing aid: enter the date to work out the charge`);
+  for (const e of eps) lines.push(`${e.label}: ${money(e.price)}`);
+  const total = (charge||0) + eps.reduce((a,e)=>a+e.price,0);
+  tot.innerHTML = `Charge: <b>${money(total) ?? "No charge"}</b>` + (lines.length>1 || eps.length ? `<span class="small muted" style="display:block">${lines.map(esc).join(" · ")}</span>` : "");
 }
 
 // ---- settings ----
@@ -271,6 +331,9 @@ function renderSettings(){
     ms.flatMap(m=>BANDS.map((b,i)=>`<tr><td>${i?"":esc(m)}</td><td>${BAND_LABEL[b]}</td>
       <td><input type="number" min="0" step="0.01" data-m="${esc(m)}" data-b="${b}" data-k="inW" value="${esc(S.mfr[m].prices[b].inW)}" placeholder="Not set"></td>
       <td><input type="number" min="0" step="0.01" data-m="${esc(m)}" data-b="${b}" data-k="outW" value="${esc(S.mfr[m].prices[b].outW)}" placeholder="Not set"></td></tr>`)).join("");
+  const CL = {accPhonak:"Phonak Digital Wireless Accessory Repair Charge", accStarkey:"Starkey Digital Wireless Accessory Repair Charge",
+    accWarranty:"Accessory warranty (years)", cshell:"Phonak C-Shell repair", slimSoft:"Slim Tip Soft custom shell repair", slim:"Slim Tip custom shell repair"};
+  $("#chargeTable").innerHTML = Object.keys(CL).map(k=>`<tr><td>${CL[k]}</td><td style="width:140px"><input type="number" min="0" step="0.01" data-c="${k}" value="${esc(S.charges[k])}" placeholder="Not set"></td></tr>`).join("");
   $("#extraCsv").value = S.extraCsv;
 }
 $("#openSettings").onclick = ()=>{ const s=$("#settings"); s.hidden=!s.hidden; if(!s.hidden){ renderSettings(); s.scrollIntoView({behavior:"smooth"}); } };
@@ -278,6 +341,7 @@ $("#saveSettings").onclick = ()=>{
   document.querySelectorAll("#settings input[data-m]").forEach(i=>{
     const m=S.mfr[i.dataset.m]; if (i.dataset.b) m.prices[i.dataset.b][i.dataset.k]=i.value; else m[i.dataset.k]=i.value;
   });
+  document.querySelectorAll("#settings input[data-c]").forEach(i=>{ S.charges[i.dataset.c] = i.value; });
   S.extraCsv = $("#extraCsv").value; save(); buildIndex(); showResult(); alert("Settings saved.");
 };
 $("#exportSettings").onclick = ()=>{

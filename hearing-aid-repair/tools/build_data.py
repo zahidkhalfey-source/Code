@@ -13,9 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # in the same line launches, unless "disc" is given.
 P4 = ["90", "70", "50", "30"]
 F = []
-def fam(m, line, plat, year, tpl, tiers, styles, conf="high", note="", disc=None, repair=True):
+def fam(m, line, plat, year, tpl, tiers, styles, conf="high", note="", disc=None, repair=True, kind="aid"):
     F.append(dict(m=m, line=line, plat=plat, year=year, tpl=tpl, tiers=tiers,
-                  styles=styles, conf=conf, note=note, disc=disc, repair=repair))
+                  styles=styles, conf=conf, note=note, disc=disc, repair=repair, kind=kind))
 
 # ---------------- Phonak ----------------
 fam("Phonak","ph-ric","Core",2009,"Exélia Art {t}{s}",["M","P","SP"],[""],"medium","Pre-2010 but common in field.")
@@ -126,6 +126,20 @@ fam("Unitron","un-prem","Vivante",2023,"{s} {t}",U5,["Moxi V-R","Moxi V-RT","Mox
 fam("Unitron","un-ativo","Ativo",2024,"Ativo {s}",[""],["RIC","BTE"],"high","Oct 2024; not sold in US.")
 fam("Unitron","un-prem","Smile",2025,"{s} {t}",U5,["Moxi S-R"],"high","May 2025.")
 
+# ---------------- Accessories ----------------
+# Digital wireless accessories Boots can send to the manufacturer for repair.
+def acc(m, names, note=""):
+    for n in names:
+        fam(m, "acc-"+n, "Accessory", None, n, [""], [""], "high", note, kind="acc")
+acc("Phonak", ["Phonak TV Connector","Phonak PartnerMic","Roger On","Roger On iN","Roger Select","Roger Select iN",
+               "Roger Pen","Roger Pen iN","Roger Clip-On Mic","Roger Table Mic II","Roger NeckLoop","Roger Focus II",
+               "Roger Touchscreen Mic","Roger EasyPen","Roger MyLink","Roger X receiver","Roger 21 receiver",
+               "Phonak RemoteControl","Phonak TVLink II","Phonak ComPilot II","Phonak ComPilot Air II","Phonak RemoteMic"],
+    "Phonak digital wireless accessory.")
+acc("Starkey", ["Starkey TV Streamer","Starkey Remote Microphone+","Starkey Table Microphone","Starkey Mini Remote Microphone",
+                "Starkey Remote","SurfLink Media 2","SurfLink Mobile 2","SurfLink Remote Microphone 2"],
+    "Starkey digital wireless accessory.")
+
 # ---------------- Build ----------------
 import re
 # Custom (in-the-ear, shell-based) products: these can need a reshell.
@@ -143,10 +157,11 @@ CURRENT_GENS = {"Phonak":["EON","Infinio"], "Starkey":["Omega AI+","Omega AI"],
 
 models, families = [], []
 for i, f in enumerate(F):
-    disc = f["disc"] or successor_year(f)
+    disc = None if f["kind"] == "acc" else (f["disc"] or successor_year(f))
     fam_name = f["tpl"].replace("{t}", "").replace("{s}", "").replace("  ", " ").strip(" -") or "Unitron " + f["plat"] if f["tpl"].startswith("{s}") else f["tpl"].replace("{t}", "").replace("{s}", "").replace("  ", " ").strip(" -")
     date_ok = f["repair"] and (f["plat"] in CURRENT_GENS.get(f["m"], []) or disc is None)
-    families.append(dict(id=i, m=f["m"], plat=f["plat"], year=f["year"], disc=disc, dateOk=date_ok,
+    if f["kind"] == "acc": date_ok = True
+    families.append(dict(id=i, m=f["m"], plat=f["plat"], year=f["year"], disc=disc, dateOk=date_ok, kind=f["kind"],
                          conf=f["conf"], note=f["note"], repair=f["repair"], name=fam_name))
     for ti, t in enumerate(f["tiers"]):
         for s in f["styles"]:
