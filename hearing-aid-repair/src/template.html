@@ -120,13 +120,13 @@ let MODELS = [];
 function buildIndex(){
   MODELS = DATA.models.map(([name,fid,band,custom]) => {
     const f = DATA.families[fid];
-    return {name, band, custom:!!custom, f, key: norm(f.m+" "+name), sq: squash(name)};
+    return {name, band, custom:!!custom, f, key: norm(f.m+" "+f.plat+" "+name), sq: squash(name)};
   });
   let extraId = 10000;
   for (const line of (S.extraCsv||"").split(/\r?\n/)) {
     const [m,name,year,disc,band,cust] = line.split(",").map(x=>(x||"").trim());
     if (!m || !name) continue;
-    const f = {id:"x"+(extraId++), m, plat:"(added)", year:+year||null, disc:+disc||null, conf:"user", note:"Added in Settings.", repair:true, name};
+    const f = {id:"x"+(extraId++), m, plat:"(added)", year:+year||null, disc:+disc||null, conf:"user", note:"Added in Settings.", repair:true, dateOk:!(+disc), name};
     MODELS.push({name, band:BANDS.includes(band)?band:"standard", custom:/^(y|yes|custom|1|true)$/i.test(cust), f, key:norm(m+" "+name), sq:squash(name)});
   }
   $("#count").textContent = `${MODELS.length.toLocaleString()} models from ${new Set(MODELS.map(x=>x.f.m)).size} manufacturers, 2009 to date.`;
@@ -208,7 +208,8 @@ function showResult(){
     </dl>
     ${f.repair ? `
     <div class="row" style="margin-top:16px">
-      <div><label for="pd">Date fitted / purchased</label><input type="date" id="pd" value="${esc(sessionStorage.getItem("pd")||"")}"></div>
+      ${f.dateOk ? `<div><label for="pd">Date fitted / purchased</label><input type="date" id="pd" min="${f.year||2009}-01-01" max="${new Date().toISOString().slice(0,10)}" value="${esc(sessionStorage.getItem("pd")||"")}"></div>`
+        : `<div><label>Date fitted / purchased</label><p class="small muted" style="margin:10px 0 0">Not needed: ${esc(f.plat)} is not a current or previous generation, so it is outside the 4-year warranty.</p></div>`}
       <div><label>Warranty</label><div id="wstatus" style="padding:10px 0"></div></div>
     </div>
     <div class="costs">
@@ -226,8 +227,8 @@ function showResult(){
       </div>
     </details>`;
   const pd = $("#pd");
-  if (pd){ const upd = ()=>{ sessionStorage.setItem("pd", pd.value); warranty(pd.value, ms, price); };
-    pd.addEventListener("input", upd); $("#dmg")?.addEventListener("change", upd); upd(); }
+  if (f.repair){ const upd = ()=>{ if (pd) sessionStorage.setItem("pd", pd.value); warranty(pd ? pd.value : "old", ms, price); };
+    pd?.addEventListener("input", upd); $("#dmg")?.addEventListener("change", upd); upd(); }
   $("#ovSave").onclick = ()=>{ S.overrides[ovKey] = {end:$("#ovEnd").value}; save(); showResult(); };
   $("#ovClear").onclick = ()=>{ delete S.overrides[ovKey]; save(); showResult(); };
 }
@@ -236,7 +237,9 @@ function warranty(date, ms, price){
   document.querySelectorAll(".cost").forEach(c=>c.classList.remove("active"));
   const dmg = $("#dmg")?.checked;
   let inW = null;
-  if (!date) w.innerHTML = `<span class="muted">Enter the date to check</span>`;
+  if (date === "old") { inW = false; w.innerHTML = `<span class="badge warn">Out of warranty</span> <span class="small muted">older generation</span>`; }
+  else if (date && (new Date(date) > new Date() || new Date(date).getFullYear() < (current.f.year||0))) w.innerHTML = `<span class="badge bad">Check date</span> <span class="small muted">must be between ${current.f.year} and today</span>`;
+  else if (!date) w.innerHTML = `<span class="muted">Enter the date to check</span>`;
   else if (!yrs) w.innerHTML = `<span class="muted">Set warranty length for ${esc(current.f.m)} in Settings</span>`;
   else {
     const end = new Date(date); end.setMonth(end.getMonth()+Math.round(yrs*12));

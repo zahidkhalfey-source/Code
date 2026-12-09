@@ -25,12 +25,12 @@ for n in ["Ambra","Solana","Cassia","Certena"]:
     fam("Phonak","ph-bte","Spice",2010,n+" {s}",[""],["micro","M","M H2O","P","SP","RIC"],"medium" if n!="Certena" else "low")
     fam("Phonak","ph-custom","Spice",2010,n+" {s}",[""],["CIC","ITC","ITE"],"medium")
 fam("Phonak","ph-power","Spice",2010,"Naída S {t} {s}",["IX","V","III"],["SP","UP"],"medium")
-fam("Phonak","ph-ric","Quest",2013,"Audéo Q{t}-{s}",P4,["10","312","13"])
+fam("Phonak","ph-ric","Quest",2013,"Audéo Q{t}-{s}",P4,["10","312","312T","13"])
 fam("Phonak","ph-bte","Quest",2013,"Bolero Q{t}-{s}",P4,["M","P","SP"])
 fam("Phonak","ph-power","Quest",2013,"Naída Q{t}-{s}",P4,["SP","UP","RIC"])
 fam("Phonak","ph-custom","Quest",2013,"Virto Q{t}-{s}",P4,["10 NW O","10","312","312 NW","13","Nano"])
 fam("Phonak","ph-sky","Quest",2013,"Sky Q{t}-{s}",["90","70","50"],["M","SP","UP","RIC"])
-fam("Phonak","ph-baseo","Quest",2014,"Baseo Q{t}-{s}",["15","10","5"],["M","P","SP"],"medium")
+fam("Phonak","ph-baseo","Quest",2014,"Baseo Q{t}-{s}",["15","10","5"],["M","P","SP"],"medium",disc=2016)
 fam("Phonak","ph-ric","Venture",2015,"Audéo V{t}-{s}",P4,["10","312","312T","13"])
 fam("Phonak","ph-bte","Venture",2015,"Bolero V{t}-{s}",P4,["M","P","SP"])
 fam("Phonak","ph-power","Venture",2015,"Naída V{t}-{s}",P4,["SP","UP","RIC"])
@@ -42,7 +42,7 @@ fam("Phonak","ph-power","Belong",2016,"Naída B{t}-{s}",P4,["SP","UP","RIC","R R
 fam("Phonak","ph-custom","Belong",2016,"Virto B{t}-{s}",P4,["10 NW O","10","312","312 NW","13","Titanium"],"high","B-Titanium added 2017.")
 fam("Phonak","ph-sky","Belong",2016,"Sky B{t}-{s}",["90","70","50"],["M","SP","UP","RIC","PR"])
 fam("Phonak","ph-ric","Marvel",2018,"Audéo M{t}-{s}",P4,["R","RT","312","312T","13T"])
-fam("Phonak","ph-bte","Marvel",2019,"Bolero M{t}-{s}",P4,["M","P","SP","PR"],"high","No Bolero successor after Marvel.")
+fam("Phonak","ph-bte","Marvel",2019,"Bolero M{t}-{s}",P4,["M","P","SP","PR"],"high","No Bolero successor after Marvel; end of sale approx. 2022.",disc=2022)
 fam("Phonak","ph-power","Marvel",2019,"Naída M{t}-{s}",P4,["SP","UP","R"],"medium")
 fam("Phonak","ph-custom","Marvel",2020,"Virto M{t}-{s}",P4,["10 NW O","312","312 NW","13","Titanium"],"medium")
 fam("Phonak","ph-sky","Marvel",2019,"Sky M{t}-{s}",["90","70","50"],["M","PR","SP","UP","RIC"])
@@ -74,17 +74,17 @@ SK_STY = ["RIC R","RIC 312","mRIC R","BTE R","BTE 13","ITE","ITC","CIC","IIC"]
 fam("Starkey","sk-main","S Series",2009,"S Series iQ {t} {s}",["11","9","7","5"],SK_OLD_STY,"medium")
 fam("Starkey","sk-main","Wi Series",2010,"Wi Series {t} {s}",["110","90","70"],SK_OLD_STY,"medium","Customs added 2012.")
 fam("Starkey","sk-main","X Series",2011,"X Series X{t} {s}",["110","90","70","50","30"],SK_OLD_STY,"high")
-fam("Starkey","sk-xino","X Series",2011,"Xino {t}{s}",["110","90","70","50","30"],[""," Tinnitus"],"high","Xino Tinnitus Jan 2013.")
-fam("Starkey","sk-amp","AMP",2011,"AMP{t}{s}",[""],[""],"medium")
+fam("Starkey","sk-xino","X Series",2011,"Xino {t}{s}",["110","90","70","50","30"],[""," Tinnitus"],"high","Xino Tinnitus Jan 2013.",disc=2013)
+fam("Starkey","sk-amp","AMP",2011,"AMP{t}{s}",[""],[""],"medium",disc=2014)
 fam("Starkey","sk-main","3 Series",2013,"3 Series i{t} {s}",["110","90","70"],SK_OLD_STY,"high")
 fam("Starkey","sk-halo","Halo",2014,"Halo i{t} {s}",["110","90","70"],["RIC 312","RIC 13"],"high")
 fam("Starkey","sk-main","Z Series",2014,"Z Series i{t} {s}",["110","90","70"],SK_OLD_STY,"high","Incl. SoundLens IIC.")
-fam("Starkey","sk-halo","Halo 2",2016,"Halo 2 {t} {s}",["2400","2000","1600"],["RIC 312","RIC 13","BTE 13"],"high")
+fam("Starkey","sk-halo","Halo 2",2016,"Halo 2 {t} {s}",["2400","2000","1600"],["RIC 312","RIC 13","BTE 13"],"high",disc=2018)
 fam("Starkey","sk-main","Muse",2016,"Muse i{t} {s}",["2400","2000","1600","1200","1000"],SK_OLD_STY,"high")
-fam("Starkey","sk-synergy","Muse",2016,"SoundLens Synergy i{t} {s}",["2400","2000","1600"],["IIC"],"high")
+fam("Starkey","sk-synergy","Muse",2016,"SoundLens Synergy i{t} {s}",["2400","2000","1600"],["IIC"],"high",disc=2018)
 fam("Starkey","sk-main","Muse iQ",2018,"Muse iQ {t} {s}",["2400","2000","1600","1200","1000"],SK_OLD_STY,"high")
 fam("Starkey","sk-livioai","Livio AI",2018,"Livio AI {t} {s}",["2400","2000","1600","1200","1000"],SK_STY,"high")
-fam("Starkey","sk-main","Livio",2019,"Livio {t} {s}",["2400","2000","1600","1200","1000"],SK_STY,"high")
+fam("Starkey","sk-main","Livio",2019,"Livio {t} {s}",["2400","2000","1600","1200","1000"],SK_STY,"high",disc=2021)
 fam("Starkey","sk-livioai","Livio Edge AI",2020,"Livio Edge AI {t} {s}",["2400"],SK_STY,"high")
 fam("Starkey","sk-livioai","Evolv AI",2021,"Evolv AI {t} {s}",["2400","2000","1600","1200","1000"],SK_STY,"high")
 fam("Starkey","sk-livioai","Genesis AI",2023,"Genesis AI {t} {s}",["24","20","16","12"],SK_STY,"high")
@@ -97,8 +97,8 @@ W4 = ["440","330","220"]
 fam("Widex","wx-main","Passion",2008,"Passion {t} {s}",W4,["P-9","P-m"],"medium")
 fam("Widex","wx-main","Mind",2009,"Mind {t} {s}",W4,["m-9","m-m","m-19","CIC","ITE"],"medium")
 fam("Widex","wx-main","Clear",2010,"Clear {t} {s}",W4,["C-FS","C-PA","C-XP","C-9","C-m","Fusion","CIC","ITC","ITE"],"high","UK launch Oct 2010.")
-fam("Widex","wx-super","Super",2012,"Super {t}{s}",W4,[""],"high")
-fam("Widex","wx-daily","Daily",2012,"Daily {s}",[""],["BTE","RIC","ITE"],"low")
+fam("Widex","wx-super","Super",2012,"Super {t}{s}",W4,[""],"high",disc=2015)
+fam("Widex","wx-daily","Daily",2012,"Daily {s}",[""],["BTE","RIC","ITE"],"low",disc=2015)
 fam("Widex","wx-main","Dream",2013,"Dream {t} {s}",W4+["110"],["D-FS","D-PA","D-XP","D-m","Fusion","CIC","ITC","ITE"],"high")
 fam("Widex","wx-main","Unique",2015,"Unique {t} {s}",W4+["110","50"],["U-FS","U-PA","U-XP","U-m","Fusion","Passion","CIC","ITC","ITE"],"high")
 fam("Widex","wx-main","Beyond",2017,"Beyond {t} {s}",W4,["B-FS","Fusion","Z"],"high")
@@ -112,15 +112,15 @@ fam("Widex","wx-allureai","Allure AI",2026,"Allure AI {t} {s}",W4+["110"],["RIC"
 # ---------------- Unitron ----------------
 U5 = ["9","7","5","3","1"]
 fam("Unitron","un-prem","Era",2009,"Passport {s}",[""],["Moxi","BTE","Custom"],"high","Jun 2009.")
-fam("Unitron","un-mid","Era",2009,"Latitude {t} {s}",["16","12","8","4"],["Moxi","BTE","Custom"],"high","Oct 2009.")
-fam("Unitron","un-ind","Era",2010,"Indigo {s}",[""],["BTE","Custom"],"low")
+fam("Unitron","un-mid","Era",2009,"Latitude {t} {s}",["16","12","8","4"],["Moxi","BTE","Custom"],"high","Oct 2009.",disc=2011)
+fam("Unitron","un-ind","Era",2010,"Indigo {s}",[""],["BTE","Custom"],"low",disc=2011)
 fam("Unitron","un-shine","Era",2010,"Shine {s}",[""],["BTE","Custom"],"low")
 fam("Unitron","un-prem","Quantum",2011,"Quantum {t} {s}",["Pro","20","16","12","8"],["Moxi","S","HP","Custom"],"high","Jun 2011.")
 fam("Unitron","un-prem","Quantum 2",2013,"Quantum2 {t} {s}",["Pro","20","16","12","8"],["Moxi Kiss","Moxi","S","HP","Custom"],"medium")
 fam("Unitron","un-prem","North",2015,"{s} {t}",["Pro","20","16","12"],["Moxi Fit","Moxi Now","Moxi Dura","Stride M","Stride P","Stride HP","Insera","Max"],"high")
 fam("Unitron","un-prem","Tempus",2018,"{s} {t}",["Pro","7","5","3","1"],["Moxi All","Moxi Fit","Stride P","Stride HP","Insera"],"medium")
 fam("Unitron","un-prem","Discover",2019,"{s} {t}",U5,["Moxi Jump R","Moxi Fit","Stride P","Stride P R","Insera"],"high")
-fam("Unitron","un-shine","Discover",2020,"Shine Rev+ {s}",[""],["RIC","BTE","Custom"],"high","Mar 2020.")
+fam("Unitron","un-shine","Discover",2020,"Shine Rev+ {s}",[""],["RIC","BTE","Custom"],"high","Mar 2020; end of sale approx. 2024 (Ativo).",disc=2024)
 fam("Unitron","un-prem","Blu",2020,"{s} {t}",U5,["Moxi Blu","Moxi Blu R","Stride P Dura","Insera"],"high")
 fam("Unitron","un-prem","Vivante",2023,"{s} {t}",U5,["Moxi V-R","Moxi V-RT","Moxi V-RS","Moxi V-312","Stride V-R","Stride V-M","Stride V-SP","Stride V-UP","Insera"],"high","Stride V-M/V-SP/V-UP added 2024.")
 fam("Unitron","un-ativo","Ativo",2024,"Ativo {s}",[""],["RIC","BTE"],"high","Oct 2024; not sold in US.")
@@ -135,11 +135,18 @@ def successor_year(f):
     later = [g["year"] for g in F if g["line"] == f["line"] and g["m"] == f["m"] and g["year"] > f["year"]]
     return min(later) if later else None
 
+# Warranty rule (Boots UK, 4 years): a fitting date may only be entered for the
+# manufacturer's latest and previous generation, or for a family that is still
+# on sale (newest in its product line and not discontinued). Update each launch.
+CURRENT_GENS = {"Phonak":["EON","Infinio"], "Starkey":["Omega AI+","Omega AI"],
+                "Widex":["Allure AI","Allure"], "Unitron":["Smile","Vivante"]}
+
 models, families = [], []
 for i, f in enumerate(F):
     disc = f["disc"] or successor_year(f)
-    fam_name = f["tpl"].replace("{t}", "").replace("{s}", "").replace("  ", " ").strip(" -")
-    families.append(dict(id=i, m=f["m"], plat=f["plat"], year=f["year"], disc=disc,
+    fam_name = f["tpl"].replace("{t}", "").replace("{s}", "").replace("  ", " ").strip(" -") or "Unitron " + f["plat"] if f["tpl"].startswith("{s}") else f["tpl"].replace("{t}", "").replace("{s}", "").replace("  ", " ").strip(" -")
+    date_ok = f["repair"] and (f["plat"] in CURRENT_GENS.get(f["m"], []) or disc is None)
+    families.append(dict(id=i, m=f["m"], plat=f["plat"], year=f["year"], disc=disc, dateOk=date_ok,
                          conf=f["conf"], note=f["note"], repair=f["repair"], name=fam_name))
     for ti, t in enumerate(f["tiers"]):
         for s in f["styles"]:
