@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Tabs",
+    "slug": "tabs",
+    "scheme": "tabs",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.zahidk.tabs",
+      "supportsTablet": false,
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "UIBackgroundModes": ["location", "remote-notification"],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "@react-native-community/datetimepicker",
+      "expo-web-browser",
+      "expo-apple-authentication",
+      [
+        "expo-notifications",
+        { "color": "#E5484D" }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Tabs uses your location to set place-based reminders.",
+          "locationAlwaysAndWhenInUsePermission": "Tabs uses your location in the background to remind you when you arrive at or leave a place.",
+          "isIosBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-splash-screen",
+        { "image": "./assets/splash-icon.png", "imageWidth": 120, "backgroundColor": "#F4F4F2" }
+      ]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
