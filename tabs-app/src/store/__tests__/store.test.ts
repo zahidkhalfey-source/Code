@@ -1,6 +1,3 @@
-jest.mock('@react-native-async-storage/async-storage', () =>
-  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
-);
 import { useStore } from '../store';
 import * as A from '../actions';
 import { listsSorted, itemsOf } from '../selectors';
@@ -30,4 +27,15 @@ test('receive applies server rows without queueing them', () => {
   expect(after.db.items[item.id].text).toBe('Halloumi x2');
   expect(after.pending.length).toBe(s.pending.length);
   expect(after.lastPulledAt).toBe(99);
+});
+
+test('forgetList removes the list, its contents and queued changes', () => {
+  const s = useStore.getState();
+  const id = s.activeTab;
+  s.forgetList(id);
+  const after = useStore.getState();
+  expect(after.db.lists[id]).toBeUndefined();
+  expect(Object.values(after.db.items).some((i) => i.listId === id)).toBe(false);
+  expect(after.pending.some((op) => (op.table === 'lists' ? op.row.id : op.row.listId) === id)).toBe(false);
+  expect(after.activeTab).toBe('');
 });

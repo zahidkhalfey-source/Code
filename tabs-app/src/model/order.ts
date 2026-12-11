@@ -29,7 +29,13 @@ export function moveKey(sortedKeys: string[], from: number, to: number): string 
 }
 
 let counter = 0;
+let generator: (() => string) | null = null;
+/** The app installs expo-crypto's randomUUID at startup. */
+export function setIdGenerator(fn: () => string) {
+  generator = fn;
+}
 export function newId(): string {
+  if (generator) return generator();
   // RFC4122-ish v4 id; uses crypto when available.
   const c: { randomUUID?: () => string } | undefined = (globalThis as any).crypto;
   if (c?.randomUUID) return c.randomUUID();

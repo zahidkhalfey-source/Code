@@ -30,6 +30,8 @@ export interface AppState {
   setMembers: (listId: string, members: Member[]) => void;
   setAccount: (a: { userId: string; displayName: string; signedIn: boolean }) => void;
   ensureSeeded: () => void;
+  /** Drop a list and its contents from this phone only (after leaving a shared list). */
+  forgetList: (listId: string) => void;
 }
 
 export const useStore = create<AppState>()(
@@ -97,6 +99,19 @@ export const useStore = create<AppState>()(
         }
         set({ userId, displayName, signedIn });
       },
+
+      forgetList: (listId) =>
+        set((s) => {
+          const keep = <T extends { listId: string }>(r: Record<string, T>) =>
+            Object.fromEntries(Object.entries(r).filter(([, v]) => v.listId !== listId));
+          const lists = { ...s.db.lists };
+          delete lists[listId];
+          return {
+            db: { lists, sections: keep(s.db.sections), items: keep(s.db.items) },
+            pending: s.pending.filter((op) => (op.table === 'lists' ? op.row.id : op.row.listId) !== listId),
+            activeTab: s.activeTab === listId ? '' : s.activeTab,
+          };
+        }),
 
       ensureSeeded: () => {
         const s = get();
