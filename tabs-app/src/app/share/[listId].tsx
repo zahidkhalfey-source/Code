@@ -3,18 +3,22 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { initials } from '../../model/format';
 import { useStore } from '../../store/store';
+
 import { isCloudEnabled } from '../../sync/client';
 import { createInvite, inviteMessage, removeMember } from '../../sync/share';
 import { fetchMembers } from '../../sync/sync';
 import { Group, Row } from '../../ui/form';
 import { confirm } from '../../ui/prompt';
 import { useTheme } from '../../ui/theme';
+import type { Member } from '../../model/types';
+
+const NO_MEMBERS: Member[] = [];
 
 export default function ShareScreen() {
   const t = useTheme();
   const { listId } = useLocalSearchParams<{ listId: string }>();
   const list = useStore((s) => s.db.lists[listId]);
-  const members = useStore((s) => s.members[listId] ?? []);
+  const members = useStore((s) => s.members[listId]) ?? NO_MEMBERS;
   const userId = useStore((s) => s.userId);
   const signedIn = useStore((s) => s.signedIn);
   const [code, setCode] = useState<string | null>(null);

@@ -10,6 +10,7 @@ import { ItemRow } from './ItemRow';
 import { actionSheet } from './prompt';
 import { type, useTheme } from './theme';
 import { TopBar } from './TopBar';
+import { useNow } from './useNow';
 
 type Row = { key: string; header: string } | { key: string; item: Item };
 
@@ -24,11 +25,11 @@ export function SmartViewPage({ view: initial }: { view: SmartViewId }) {
   const t = useTheme();
   const db = useStore((s) => s.db);
   const [showCompleted, setShowCompleted] = useState(false);
+  const now = useNow();
   const view: SmartViewId = showCompleted ? 'completed' : initial;
   const title = SMART_VIEWS.find((v) => v.id === view)!.title;
 
   const rows = useMemo<Row[]>(() => {
-    const now = Date.now();
     const items = smartView(liveItems(db), view, now);
     if (view !== 'scheduled') return items.map((item) => ({ key: item.id, item }));
     const out: Row[] = [];
@@ -40,7 +41,7 @@ export function SmartViewPage({ view: initial }: { view: SmartViewId }) {
       out.push({ key: item.id, item });
     }
     return out;
-  }, [db, view]);
+  }, [db, view, now]);
 
   return (
     <View style={{ flex: 1 }}>

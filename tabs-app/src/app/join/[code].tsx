@@ -10,13 +10,11 @@ export default function JoinScreen() {
   const t = useTheme();
   const { code } = useLocalSearchParams<{ code: string }>();
   const signedIn = useStore((s) => s.signedIn);
-  const [state, setState] = useState<{ status: 'working' | 'done' | 'error'; message?: string }>({ status: 'working' });
+  const [result, setState] = useState<{ status: 'working' | 'done' | 'error'; message?: string }>({ status: 'working' });
+  const state = signedIn ? result : { status: 'error' as const, message: 'Sign in first, then tap the invite link again.' };
 
   useEffect(() => {
-    if (!signedIn) {
-      setState({ status: 'error', message: 'Sign in first, then tap the invite link again.' });
-      return;
-    }
+    if (!signedIn) return;
     joinWithCode(code)
       .then(() => setState({ status: 'done' }))
       .catch((e) => setState({ status: 'error', message: e instanceof Error ? e.message : String(e) }));

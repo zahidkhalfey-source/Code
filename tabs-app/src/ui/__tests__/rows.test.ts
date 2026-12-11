@@ -79,3 +79,16 @@ test('drop: no-op and add rows are ignored', () => {
   expect(resolveDrop(rows, 2, 2)).toBeNull();
   expect(resolveDrop(rows, 1, 3)).toBeNull();
 });
+
+test('rows: no empty add row above sections when nothing is unsectioned', () => {
+  const s = setup();
+  s.setDb(applyOps(s.db(), A.deleteItem(s.db(), s.ids.Loose, 2)));
+  expect(buildRows(s.db(), s.listId, { showCompleted: false, collapsed: false }).map(label)[0]).toBe('#Produce');
+});
+
+test('rows: a list with no sections still has an add row', () => {
+  let db = emptyDB();
+  const l = A.addList(db, 'Empty', 1, 'me');
+  db = applyOps(db, l);
+  expect(buildRows(db, l[0].row.id, { showCompleted: false, collapsed: false }).map(label)).toEqual(['+']);
+});

@@ -8,6 +8,7 @@ import type { Item } from '../model/types';
 import * as A from '../store/actions';
 import { act, useStore } from '../store/store';
 import { type, useTheme } from './theme';
+import { useNow } from './useNow';
 
 function Action({ label, color, align }: { label: string; color: string; align: 'flex-start' | 'flex-end' }) {
   return (
@@ -33,7 +34,7 @@ export const ItemRow = memo(function ItemRow({
     item.assigneeId ? s.members[item.listId]?.find((m) => m.userId === item.assigneeId)?.displayName : undefined,
   );
   const listTitle = useStore((s) => (showList ? s.db.lists[item.listId]?.title : undefined));
-  const now = Date.now();
+  const now = useNow();
   const overdue = !item.done && isOverdue(item.dueAt, item.allDay, now);
 
   const onOpen = (dir: SwipeDirection) => {

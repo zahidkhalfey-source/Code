@@ -3,17 +3,21 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { formatDue } from '../../model/format';
-import type { Priority, Repeat } from '../../model/types';
+import type { Member, Priority, Repeat } from '../../model/types';
 import { describeRepeat } from '../../reminders/repeat';
 import { requestNotificationPermission } from '../../reminders/notifications';
 import * as A from '../../store/actions';
 import { sectionsOf, subtasksOf } from '../../store/selectors';
 import { act, useStore } from '../../store/store';
+
 import { fetchMembers } from '../../sync/sync';
 import { Chips, Group, Row, ToggleRow } from '../../ui/form';
 import { LocationEditor } from '../../ui/LocationEditor';
 import { actionSheet, promptText } from '../../ui/prompt';
 import { useTheme } from '../../ui/theme';
+import { useNow } from '../../ui/useNow';
+
+const NO_MEMBERS: Member[] = [];
 
 function nextRoundHour(): number {
   const d = new Date();
@@ -26,11 +30,12 @@ export default function ItemScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const item = useStore((s) => s.db.items[id]);
   const db = useStore((s) => s.db);
-  const members = useStore((s) => (item ? s.members[item.listId] ?? [] : []));
+  const members = useStore((s) => (item ? s.members[item.listId] : undefined)) ?? NO_MEMBERS;
   const list = item ? db.lists[item.listId] : undefined;
   const [text, setText] = useState(item?.text ?? '');
   const [notes, setNotes] = useState(item?.notes ?? '');
   const [newSub, setNewSub] = useState('');
+  const now = useNow();
 
   useEffect(() => {
     if (list?.shared) void fetchMembers(list.id);
@@ -150,7 +155,7 @@ export default function ItemScreen() {
           <>
             <ToggleRow label="All day" value={item.allDay} onChange={(allDay) => update({ allDay })} />
             <Row
-              label={formatDue(item.dueAt, item.allDay, Date.now())}
+              label={formatDue(item.dueAt, item.allDay, now)}
               right={
                 <DateTimePicker
                   value={new Date(item.dueAt)}

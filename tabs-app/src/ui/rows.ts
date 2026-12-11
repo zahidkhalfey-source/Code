@@ -16,10 +16,12 @@ export function buildRows(db: DB, listId: string, o: RowOptions): Row[] {
   const rows: Row[] = [];
   const secs = sectionsOf(db, listId);
   if (!o.collapsed) {
-    for (const item of itemsOf(db, listId, null, o.showCompleted)) {
+    const loose = itemsOf(db, listId, null, o.showCompleted);
+    for (const item of loose) {
       rows.push({ key: item.id, type: 'item', item, sectionId: null });
     }
-    rows.push({ key: 'add:', type: 'add', sectionId: null });
+    // Lists with sections only show the top add row when items already live above the sections.
+    if (loose.length || !secs.length) rows.push({ key: 'add:', type: 'add', sectionId: null });
   }
   for (const section of secs) {
     rows.push({ key: section.id, type: 'section', section });
