@@ -44,7 +44,12 @@ export default function ItemScreen() {
   if (!item || item.deletedAt) {
     return (
       <View style={[styles.wrap, { backgroundColor: t.bg }]}>
-        <Text style={{ color: t.muted, fontSize: 16 }}>This item was deleted.</Text>
+        <View style={styles.header}>
+          <Text style={{ color: t.muted, fontSize: 16 }}>This item was deleted.</Text>
+          <Pressable onPress={() => router.back()} hitSlop={12}>
+            <Text style={{ color: t.accent, fontSize: 16, fontWeight: '600' }}>Close</Text>
+          </Pressable>
+        </View>
       </View>
     );
   }
