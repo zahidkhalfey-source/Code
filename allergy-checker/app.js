@@ -150,8 +150,9 @@ function splitTraces(text) {
   return { main: (text || '').replace(TRACE_RE, ' '), traces: traces.join('. ') };
 }
 
-/* Returns { level: 'danger'|'warn'|'ok'|'unknown', hits: [{allergen, term, kind}] } */
+/* Returns { level: 'danger'|'warn'|'ok'|'unknown'|'unset', hits: [{allergen, term, kind}] } */
 function checkItem(item, allergens = state.settings.allergens) {
+  if (!allergens.length) return { level: 'unset', hits: [] };
   const { main, traces } = splitTraces(item.ingredients);
   const tagText = (item.allergenTags || []).map(t => t.replace(/^[a-z]{2}:/, '').replace(/-/g, ' ')).join(', ');
   const traceTagText = (item.traceTags || []).map(t => t.replace(/^[a-z]{2}:/, '').replace(/-/g, ' ')).join(', ');
@@ -166,7 +167,7 @@ function checkItem(item, allergens = state.settings.allergens) {
     const t2 = findTerm(mayContain, terms, except);
     if (t2) hits.push({ allergen: a, term: t2, kind: 'may contain' });
   }
-  const hasInfo = !!((item.ingredients || '').trim() || (item.allergenTags || []).length);
+  const hasInfo = !!((item.ingredients || '').trim());
   let level = 'ok';
   if (hits.some(h => h.kind === 'contains')) level = 'danger';
   else if (hits.length) level = 'warn';
@@ -175,8 +176,9 @@ function checkItem(item, allergens = state.settings.allergens) {
 }
 
 function hitPills(res) {
+  if (res.level === 'unset') return '<span class="pill warn">No allergens selected</span>';
   if (res.level === 'unknown') return `<span class="pill warn">No ingredients — check manually</span>`;
-  if (!res.hits.length) return `<span class="pill ok">No allergens found</span>`;
+  if (!res.hits.length) return `<span class="pill warn">No keyword match · check label</span>`;
   return res.hits.map(h => h.kind === 'contains'
     ? `<span class="pill danger">⚠ ${h_(h.allergen)}${h.term.toLowerCase() !== h.allergen.toLowerCase() ? ` (${h_(h.term)})` : ''}</span>`
     : `<span class="pill warn">May contain ${h_(h.allergen)}</span>`).join('');
@@ -184,10 +186,10 @@ function hitPills(res) {
 
 function resultBox(res) {
   if (!state.settings.allergens.length) return `<div class="result-box warn">No allergens set yet — add them with the ⚙︎ button.</div>`;
-  if (res.level === 'danger') return `<div class="result-box danger"><b>Contains:</b> ${res.hits.filter(h => h.kind === 'contains').map(h => `${h_(h.allergen)} (“${h_(h.term)}”)`).join(', ')}${res.hits.some(h => h.kind !== 'contains') ? `<br><b>May contain:</b> ${res.hits.filter(h => h.kind !== 'contains').map(h => h_(h.allergen)).join(', ')}` : ''}</div>`;
+  if (res.level === 'danger') return `<div class="result-box danger"><b>Keyword match:</b> ${res.hits.filter(h => h.kind === 'contains').map(h => `${h_(h.allergen)} (“${h_(h.term)}”)`).join(', ')}${res.hits.some(h => h.kind !== 'contains') ? `<br><b>May contain:</b> ${res.hits.filter(h => h.kind !== 'contains').map(h => h_(h.allergen)).join(', ')}` : ''}</div>`;
   if (res.level === 'warn') return `<div class="result-box warn"><b>May contain:</b> ${res.hits.map(h => h_(h.allergen)).join(', ')}</div>`;
-  if (res.level === 'unknown') return `<div class="result-box warn">Only the name was checked. Add ingredients for a proper check.</div>`;
-  return `<div class="result-box ok">✓ No listed allergens found.</div>`;
+  if (res.level === 'unknown') return `<div class="result-box warn">Ingredient text missing. Check the original label.</div>`;
+  return `<div class="result-box warn">No keyword match. Check the original label.</div>`;
 }
 
 /* ---------------- Helpers ---------------- */
@@ -283,7 +285,7 @@ function openItchSheet() {
   const draw = () => {
     const list = itchOf(state.days[key]);
     openSheet(`
-      <h2>How itchy has he been?</h2>
+      <h2>How severe is the itching?</h2>
       <div class="hint" style="font-size:15px;margin-top:0">Record as often as you like during the day.</div>
       <div class="itch-scale">${ITCH.map(s => `<button class="itch-opt${chosen === s.v ? ' on' : ''}" data-v="${s.v}" style="--c:${s.color}">
         <span class="f">${s.face}</span><span class="l">${s.label}</span></button>`).join('')}</div>
@@ -349,7 +351,7 @@ function vomitCard(key) {
     body = `<div class="meta"><b class="vom-no">No vomiting today ✓</b></div>
       </div><button class="btn secondary" id="vomOpen">Change</button>`;
   } else {
-    body = `<div class="meta">Did he vomit today?</div></div>
+    body = `<div class="meta">Any vomiting today?</div></div>
       <div class="vom-btns"><button class="btn secondary" id="vomNo">No</button><button class="btn" id="vomOpen">Yes</button></div>`;
   }
   return `<div class="itch-card card"><div class="itch-head"><div><div class="itch-title">🤢 Vomiting</div>${body}</div></div>`;
@@ -438,7 +440,7 @@ function renderHome() {
   let total = 0, flagged = 0;
   const tiles = MEALS.map(m => {
     const items = day[m.id];
-    const bad = items.filter(i => checkItem(i).level === 'danger').length;
+    const bad = items.filter(i => checkItem(i).level !== 'ok').length;
     total += items.length; flagged += bad;
     return `<button class="meal-btn" style="--meal:${m.color}" data-meal="${m.id}">
       ${bad ? `<span class="flag">${bad}</span>` : ''}
@@ -460,7 +462,7 @@ function renderHome() {
     <button class="report-cta" onclick="location.hash='#/report'">
       <span style="font-size:24px">${flagged ? '⚠️' : '📋'}</span>
       <span>${eod ? 'End-of-day report is ready' : "Today's report"}<br>
-      <span style="font-weight:500;font-size:14px;opacity:.85">${total ? `${total} item${total > 1 ? 's' : ''} logged · ${flagged ? `${flagged} allergen hit${flagged > 1 ? 's' : ''}` : 'no allergen hits'}` : 'No food logged yet'}</span></span>
+      <span style="font-weight:500;font-size:14px;opacity:.85">${total ? `${total} item${total > 1 ? 's' : ''} logged · ${flagged ? `${flagged} to review` : 'check labels'}` : 'No food logged yet'}</span></span>
       <span class="arrow">›</span>
     </button>`;
   document.querySelectorAll('.meal-btn').forEach(b => b.onclick = () => { location.hash = '#/meal/' + b.dataset.meal; });
@@ -532,7 +534,7 @@ function addItem(mealId, item) {
   renderMeal(mealId);
   if (res.level === 'danger') {
     if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-    toast(`⚠️ ${item.name} contains ${res.hits.filter(h => h.kind === 'contains').map(h => h.allergen).join(', ')}`);
+    toast(`⚠️ ${item.name} matched ${res.hits.filter(h => h.kind === 'contains').map(h => h.allergen).join(', ')}`);
   } else toast(`Added ${item.name}`);
 }
 
@@ -561,7 +563,7 @@ function reviewForm(mealId, base) {
     <label class="field">Ingredients <span style="font-weight:400">(optional, but gives a better check)</span>
       <textarea class="input" id="fIngr" placeholder="Paste or type the ingredients list">${h_(base.ingredients || '')}</textarea></label>
     ${base.allergenTags && base.allergenTags.length ? `<div class="hint">Product database lists allergens: ${h_(base.allergenTags.map(t => t.replace(/^[a-z]{2}:/, '')).join(', '))}</div>` : ''}
-    <div id="fResult"></div>
+    <div id="fResult" aria-live="polite"></div>
     <div class="btn-row">
       <button class="btn secondary" id="fCancel">Cancel</button>
       <button class="btn" id="fSave">${base.id ? 'Save' : 'Add to ' + MEALS.find(m => m.id === mealId).name}</button>
@@ -766,7 +768,12 @@ function renderReport(key) {
     total += items.length;
     for (const it of items) {
       const r = checkItem(it);
-      if (r.level === 'danger') { danger++; lines.push(`⚠️ ${m.name}: ${it.name} — contains ${r.hits.filter(h => h.kind === 'contains').map(h => h.allergen).join(', ')}`); }
+      if (r.level === 'danger') {
+        danger++;
+        const direct = r.hits.filter(h => h.kind === 'contains').map(h => h.allergen);
+        const possible = r.hits.filter(h => h.kind !== 'contains').map(h => h.allergen);
+        lines.push(`⚠️ ${m.name}: ${it.name} — matched ${direct.join(', ')}${possible.length ? ' · may contain ' + possible.join(', ') : ''}`);
+      }
       else if (r.level === 'warn') { warn++; lines.push(`• ${m.name}: ${it.name} — may contain ${r.hits.map(h => h.allergen).join(', ')}`); }
       else if (r.level === 'unknown') { warn++; lines.push(`• ${m.name}: ${it.name} — no ingredients, check manually`); }
     }
@@ -777,9 +784,9 @@ function renderReport(key) {
   let verdict;
   if (!state.settings.allergens.length) verdict = `<div class="verdict warn"><div class="big">⚙︎</div><div class="head">No allergens set</div><div class="sub">Add the allergen list to get a report.</div></div>`;
   else if (!total) verdict = `<div class="verdict warn"><div class="big">🍽</div><div class="head">No food logged</div><div class="sub">Nothing was added for this day.</div></div>`;
-  else if (danger) verdict = `<div class="verdict danger"><div class="big">⚠️</div><div class="head">${danger} item${danger > 1 ? 's' : ''} contained an allergen</div><div class="sub">${total} item${total > 1 ? 's' : ''} logged${warn ? ` · ${warn} to double-check` : ''}</div></div>`;
-  else if (warn) verdict = `<div class="verdict warn"><div class="big">🔎</div><div class="head">No confirmed allergens</div><div class="sub">${warn} item${warn > 1 ? 's' : ''} to double-check · ${total} logged</div></div>`;
-  else verdict = `<div class="verdict ok"><div class="big">✅</div><div class="head">All clear</div><div class="sub">None of the ${total} item${total > 1 ? 's' : ''} logged hit an allergen.</div></div>`;
+  else if (danger) verdict = `<div class="verdict danger"><div class="big">⚠️</div><div class="head">${danger} item${danger > 1 ? 's' : ''} with keyword matches</div><div class="sub">${total} item${total > 1 ? 's' : ''} logged${warn ? ` · ${warn} to double-check` : ''}</div></div>`;
+  else if (warn) verdict = `<div class="verdict warn"><div class="big">🔎</div><div class="head">Review needed</div><div class="sub">${warn} item${warn > 1 ? 's' : ''} to double-check · ${total} logged</div></div>`;
+  else verdict = `<div class="verdict warn"><div class="big">🔎</div><div class="head">No keyword matches</div><div class="sub">Check each original label. Matches can be missed.</div></div>`;
 
   // day navigation through stored history
   const keys = Array.from(new Set([...Object.keys(state.days), todayKey()])).sort();
@@ -811,9 +818,12 @@ function renderReport(key) {
   if (next) $('#nextDay').onclick = () => { location.hash = '#/report/' + next; };
   const sb = $('#shareBtn');
   if (sb) sb.onclick = async () => {
+    if (!confirm('Share or copy this report? It includes any name, foods, allergen list, symptom times and notes.')) return;
     const who = state.settings.childName ? `${state.settings.childName}'s` : 'Food';
     const text = `${who} allergy report — ${prettyDate(key)}\nAllergens: ${state.settings.allergens.join(', ')}\n\n` +
-      (lines.length ? lines.join('\n') : `✅ All clear — ${total} items, no allergens found.`) +
+      (!total ? 'No food logged.' : !state.settings.allergens.length ? 'No allergens selected. Food was not checked.'
+        : lines.length ? lines.join('\n') : 'No keyword matches.') +
+      '\nCheck the original label. Keyword matching can miss allergens.' +
       `\n\nItchiness: ${itch.length ? `worst ${ITCH[peak].label} (${peak}/5) — ` + itch.map(e => `${fmtTime(e.time)} ${ITCH[e.level].label}${e.note ? ' (' + e.note + ')' : ''}`).join('; ') : 'not recorded'}` +
       `\nVomiting: ${vom.length ? vom.map(v => `${fmtTime(v.time)} ${afterMeal(v.meal)}${v.note ? ' (' + v.note + ')' : ''}`).join('; ') : day.noVomit ? 'none' : 'not recorded'}` +
       `\n\nEverything logged:\n` + MEALS.map(m => `${m.name}: ${(day[m.id] || []).map(i => i.name).join(', ') || '—'}`).join('\n');
@@ -847,7 +857,7 @@ function renderSettings() {
   const suggestions = COMMON.filter(c => !chosen.some(a => a.toLowerCase() === c.toLowerCase()));
 
   $('#view').innerHTML = `
-    <div class="section-title">His allergens</div>
+    <div class="section-title">Selected allergens</div>
     <div class="card" style="padding:14px 16px">
       ${chosen.length ? `<div class="chips" style="margin-top:0">${chosen.map((a, i) => `<button class="chip on" data-rm="${i}">${h_(a)} <span class="x">×</span></button>`).join('')}</div>`
         : `<div class="hint" style="margin-top:0">None yet. Tap the common ones below or type your own.</div>`}
@@ -869,7 +879,7 @@ function renderSettings() {
         <input class="input" type="time" id="reportTime" value="${h_(s.reportTime)}"></label>
       <div class="hint">After this time the home screen shows that the day's report is ready.</div>
     </div>
-    <p class="disclaimer">Common allergens also catch related words — e.g. “Milk” also flags butter, cheese, whey, casein; “Tree nuts” flags almond, cashew, pesto, marzipan. Data is stored only on this phone.</p>`;
+    <p class="disclaimer">Common allergens also catch related words — e.g. “Milk” also flags butter, cheese, whey, casein; “Tree nuts” flags almond, cashew, pesto, marzipan. Entries stay in this browser unless shared. Barcode lookups send codes to Open Food Facts. Camera tools download external scripts. Clearing site data removes entries.</p>`;
 
   const addMany = str => {
     str.split(/[,\n;]/).map(x => x.trim()).filter(Boolean).forEach(a => {
